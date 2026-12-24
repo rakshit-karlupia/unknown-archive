@@ -4,24 +4,33 @@ import { getCategoryBySlug } from '../data';
 import { useBookmarks } from '../hooks/useBookmarks';
 import type { MysteryInvestigation } from '../types/archive';
 import { EvidenceBadge } from './EvidenceBadge';
+import { PushPin } from './MysteryDecor';
 
 interface MysteryCardProps {
   mystery: MysteryInvestigation;
   layout?: 'grid' | 'list';
 }
 
+const SLIGHT_TILTS = [
+  'hover:rotate-[0.45deg]',
+  'hover:-rotate-[0.45deg]',
+  'hover:rotate-[0.35deg]',
+];
+
 export function MysteryCard({ mystery, layout = 'grid' }: MysteryCardProps) {
   const category = getCategoryBySlug(mystery.category);
   const { isBookmarked, toggleBookmark } = useBookmarks();
   const saved = isBookmarked(mystery.slug);
   const caseCode = `ARC-${mystery.slug.slice(0, 4).toUpperCase()}`;
+  const tiltClass = SLIGHT_TILTS[mystery.slug.length % SLIGHT_TILTS.length];
 
   if (layout === 'list') {
     return (
-      <article className="group flex flex-col sm:flex-row overflow-hidden rounded-xl border border-white/10 bg-[#0F1420] transition-all duration-300 hover:border-[#D4A853]/45 hover:bg-[#131928]">
+      <article className="group ua-scrapbook-card relative flex flex-col sm:flex-row overflow-hidden rounded-lg transition-all duration-300 hover:border-[#A3E635]/45 hover:-translate-y-0.5">
+        <PushPin color="#D9534F" className="hidden sm:block absolute top-2.5 right-2.5 z-10" />
         <Link
           to={`/investigation/${mystery.slug}`}
-          className="relative sm:w-72 shrink-0 overflow-hidden bg-[#080B12]"
+          className="relative sm:w-72 shrink-0 overflow-hidden bg-[#07070B] border-b sm:border-b-0 sm:border-r border-[#EFE4CE]/10"
         >
           <img
             src={mystery.heroImage}
@@ -29,17 +38,17 @@ export function MysteryCard({ mystery, layout = 'grid' }: MysteryCardProps) {
             loading="lazy"
             className="h-48 sm:h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
-          <span className="font-mono-archive absolute top-2.5 left-2.5 rounded border border-white/15 bg-[#080B12]/85 px-2 py-0.5 text-[10px] tracking-wider text-[#D4A853] backdrop-blur-sm">
+          <span className="font-typewriter absolute top-2.5 left-2.5 rounded-sm border border-[#EFE4CE]/35 bg-[#120F1C]/90 px-2 py-0.5 text-[10px] tracking-wider text-[#EFE4CE] backdrop-blur-sm">
             {caseCode}
           </span>
         </Link>
         <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-              <span className="font-mono-archive text-[11px] font-medium tracking-wider uppercase text-[#9AA5BE]">
-                {category ? `${category.number} // ${category.name}` : mystery.category}
+              <span className="font-typewriter text-[11px] font-medium tracking-wider uppercase text-[#E68A3C]">
+                {category ? `DIV ${category.number} // ${category.name}` : mystery.category}
               </span>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 pr-4">
                 <EvidenceBadge status={mystery.evidenceStatus} showPlainLabel />
                 <button
                   type="button"
@@ -47,10 +56,10 @@ export function MysteryCard({ mystery, layout = 'grid' }: MysteryCardProps) {
                   aria-label={saved ? `Remove ${mystery.title} from saved dossiers` : `Save ${mystery.title} dossier`}
                   aria-pressed={saved}
                   title={saved ? 'Saved in bookmarks' : 'Bookmark dossier'}
-                  className={`rounded-md border p-1.5 transition-colors ${
+                  className={`rounded border p-1.5 transition-colors ${
                     saved
-                      ? 'border-[#D4A853]/50 bg-[#D4A853]/15 text-[#D4A853]'
-                      : 'border-white/10 bg-[#080B12] text-[#9AA5BE] hover:border-white/25 hover:text-white'
+                      ? 'border-[#A3E635]/60 bg-[#A3E635]/15 text-[#A3E635]'
+                      : 'border-white/10 bg-[#07070B] text-[#9DA3B4] hover:border-[#EFE4CE]/30 hover:text-white'
                   }`}
                 >
                   <Bookmark className={`h-3.5 w-3.5 ${saved ? 'fill-current' : ''}`} />
@@ -58,7 +67,7 @@ export function MysteryCard({ mystery, layout = 'grid' }: MysteryCardProps) {
               </div>
             </div>
             <Link to={`/investigation/${mystery.slug}`}>
-              <h3 className="font-editorial text-2xl font-semibold leading-snug text-white group-hover:text-[#D4A853] transition-colors">
+              <h3 className="font-display-weird text-2xl font-bold leading-snug text-[#F3EDE0] group-hover:text-[#A3E635] transition-colors">
                 {mystery.title}
               </h3>
             </Link>
@@ -66,22 +75,22 @@ export function MysteryCard({ mystery, layout = 'grid' }: MysteryCardProps) {
               {mystery.summary}
             </p>
           </div>
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-white/8 pt-3.5 text-xs text-[#9AA5BE]">
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-dashed border-[#EFE4CE]/12 pt-3.5 text-xs text-[#9DA3B4]">
             <div className="flex flex-wrap items-center gap-4">
               <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5 text-[#D4A853]" aria-hidden="true" />
+                <MapPin className="h-3.5 w-3.5 text-[#E68A3C]" aria-hidden="true" />
                 {mystery.locationName}
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Clock className="h-3.5 w-3.5 text-[#6C9EFF]" aria-hidden="true" />
+                <Clock className="h-3.5 w-3.5 text-[#A3E635]" aria-hidden="true" />
                 {mystery.readingTimeMinutes} min read
               </span>
             </div>
             <Link
               to={`/investigation/${mystery.slug}`}
-              className="font-mono-archive inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#D4A853] hover:text-white transition-colors"
+              className="font-typewriter inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#A3E635] hover:text-[#EFE4CE] transition-colors"
             >
-              Open Dossier
+              Inspect File
               <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
@@ -91,8 +100,24 @@ export function MysteryCard({ mystery, layout = 'grid' }: MysteryCardProps) {
   }
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-xl border border-white/10 bg-[#0F1420] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D4A853]/45 hover:shadow-[0_14px_34px_rgba(0,0,0,0.5)]">
-      <div className="relative aspect-[16/10] overflow-hidden bg-[#080B12]">
+    <article
+      className={`group ua-scrapbook-card relative flex flex-col overflow-hidden rounded-lg transition-all duration-300 hover:-translate-y-1 ${tiltClass} hover:border-[#A3E635]/45`}
+    >
+      {/* File Tab Accent Strip */}
+      <div className="flex items-center justify-between border-b border-[#EFE4CE]/10 bg-[#1B1628] px-3.5 py-2">
+        <span className="font-typewriter text-[10px] tracking-widest text-[#EFE4CE]">
+          {caseCode}
+        </span>
+        <div className="flex items-center gap-2">
+          <span className="font-handwritten text-xs text-[#9DA3B4]">
+            {mystery.readingTimeMinutes}m read
+          </span>
+          <PushPin color={saved ? '#A3E635' : '#D9534F'} />
+        </div>
+      </div>
+
+      {/* Preserved Original Image Frame */}
+      <div className="relative aspect-[16/10] overflow-hidden bg-[#07070B]">
         <Link to={`/investigation/${mystery.slug}`} className="block h-full w-full">
           <img
             src={mystery.heroImage}
@@ -100,21 +125,18 @@ export function MysteryCard({ mystery, layout = 'grid' }: MysteryCardProps) {
             loading="lazy"
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0F1420] via-transparent to-transparent opacity-70" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#11101A] via-transparent to-transparent opacity-65" />
         </Link>
-        <span className="font-mono-archive pointer-events-none absolute top-2.5 left-2.5 rounded border border-white/15 bg-[#080B12]/85 px-2 py-0.5 text-[10px] tracking-wider text-[#D4A853] backdrop-blur-sm">
-          {caseCode}
-        </span>
         <button
           type="button"
           onClick={() => toggleBookmark(mystery.slug)}
           aria-label={saved ? `Remove ${mystery.title} from saved dossiers` : `Save ${mystery.title} dossier`}
           aria-pressed={saved}
           title={saved ? 'Saved in bookmarks' : 'Bookmark dossier'}
-          className={`absolute top-2.5 right-2.5 rounded-md border p-1.5 backdrop-blur-sm transition-colors ${
+          className={`absolute top-2.5 right-2.5 rounded border p-1.5 backdrop-blur-sm transition-colors ${
             saved
-              ? 'border-[#D4A853]/60 bg-[#080B12]/90 text-[#D4A853]'
-              : 'border-white/15 bg-[#080B12]/80 text-[#9AA5BE] hover:border-white/30 hover:text-white'
+              ? 'border-[#A3E635]/65 bg-[#07070B]/90 text-[#A3E635]'
+              : 'border-[#EFE4CE]/20 bg-[#07070B]/80 text-[#9DA3B4] hover:border-[#EFE4CE]/45 hover:text-white'
           }`}
         >
           <Bookmark className={`h-3.5 w-3.5 ${saved ? 'fill-current' : ''}`} />
@@ -124,30 +146,30 @@ export function MysteryCard({ mystery, layout = 'grid' }: MysteryCardProps) {
       <div className="flex flex-1 flex-col justify-between p-5">
         <div>
           <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-            <span className="font-mono-archive text-[10px] font-medium uppercase tracking-wider text-[#9AA5BE]">
-              {category ? `${category.number} // ${category.name}` : mystery.category}
+            <span className="font-typewriter text-[10px] font-medium uppercase tracking-wider text-[#E68A3C]">
+              {category ? `DIV ${category.number} // ${category.name}` : mystery.category}
             </span>
             <EvidenceBadge status={mystery.evidenceStatus} />
           </div>
 
           <Link to={`/investigation/${mystery.slug}`}>
-            <h3 className="font-editorial text-xl sm:text-2xl font-semibold leading-snug text-white group-hover:text-[#D4A853] transition-colors">
+            <h3 className="font-display-weird text-xl font-bold leading-snug text-[#F3EDE0] group-hover:text-[#A3E635] transition-colors">
               {mystery.title}
             </h3>
           </Link>
-          <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#CBD5E1]">
+          <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#B6BDCE]">
             {mystery.summary}
           </p>
         </div>
 
-        <div className="mt-5 flex items-center justify-between border-t border-white/8 pt-3.5 text-xs text-[#9AA5BE]">
+        <div className="mt-5 flex items-center justify-between border-t border-dashed border-[#EFE4CE]/12 pt-3.5 text-xs text-[#9DA3B4]">
           <span className="inline-flex items-center gap-1.5 truncate pr-2">
-            <MapPin className="h-3.5 w-3.5 shrink-0 text-[#D4A853]/80" aria-hidden="true" />
+            <MapPin className="h-3.5 w-3.5 shrink-0 text-[#E68A3C]" aria-hidden="true" />
             <span className="truncate">{mystery.locationName}</span>
           </span>
           <Link
             to={`/investigation/${mystery.slug}`}
-            className="font-mono-archive inline-flex shrink-0 items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-[#D4A853] hover:text-white transition-colors"
+            className="font-typewriter inline-flex shrink-0 items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-[#A3E635] hover:text-[#EFE4CE] transition-colors"
           >
             Dossier
             <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />

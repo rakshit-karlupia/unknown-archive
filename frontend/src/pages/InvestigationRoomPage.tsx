@@ -13,7 +13,9 @@ import {
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { ArchiveStamp } from '../components/auth/ArchiveStamp';
 import { EvidenceBadge } from '../components/EvidenceBadge';
+import { PeekingEye, PushPin } from '../components/MysteryDecor';
 import { CaseBriefingPanel } from '../components/investigation/CaseBriefingPanel';
 import { EvidenceBoardPanel } from '../components/investigation/EvidenceBoardPanel';
 import { FinalVerdictPanel } from '../components/investigation/FinalVerdictPanel';
@@ -154,31 +156,35 @@ export function InvestigationRoomPage() {
   const totalDocumentsCount = evidenceCards.filter((c) => c.kind === 'document').length;
 
   return (
-    <div className="min-h-screen bg-[#040508] pb-20">
+    <div className="min-h-screen bg-[#07070B] pb-20">
       {/* Top Room Header */}
-      <section className="border-b border-white/[0.06] bg-[#07080D]">
+      <section className="relative border-b border-[#EFE4CE]/12 bg-[#0B0A13]">
         <div className="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-start justify-between gap-6">
             <div>
-              <div className="font-mono-archive inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C9A66B]">
-                <FolderKanban className="h-3.5 w-3.5" aria-hidden="true" />
-                Archive Desk // Interactive Inquiry
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="font-typewriter inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#A3E635]">
+                  <FolderKanban className="h-3.5 w-3.5" aria-hidden="true" />
+                  Basement Desk // Interactive Inquiry
+                </span>
+                <ArchiveStamp label="CONFIDENTIAL WORKBENCH" tone="amber" tilt={-2} />
               </div>
-              <h1 className="mt-2.5 font-editorial text-3xl font-semibold tracking-tight text-[#ECEEF2] sm:text-4xl">
+              <h1 className="mt-2.5 font-display-weird text-3xl font-bold tracking-tight text-[#F3EDE0] sm:text-4xl">
                 Investigation Room
               </h1>
-              <p className="mt-1.5 max-w-2xl text-sm text-[#8E96A8]">
-                Examine primary records, map clue connections, reconstruct historical timelines, and
-                submit evidence-grounded conclusions.
+              <p className="mt-1.5 max-w-2xl text-sm text-[#9DA3B4]">
+                Pin primary records to the board, string clues together, reconstruct historical
+                timelines, and test your theories against contradictions.
               </p>
             </div>
 
             {/* Case Selector & Hint Controls */}
             <div className="flex flex-wrap items-end gap-3 w-full sm:w-auto">
+              <PeekingEye label="clue watch" className="hidden xl:inline-flex mr-1" />
               <div className="w-full sm:w-72">
                 <label
                   htmlFor="room-case-select"
-                  className="font-mono-archive block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8E96A8] mb-1.5"
+                  className="font-typewriter block text-[10px] font-bold uppercase tracking-[0.16em] text-[#E68A3C] mb-1.5"
                 >
                   Active Case File
                 </label>
@@ -186,7 +192,7 @@ export function InvestigationRoomPage() {
                   id="room-case-select"
                   value={mystery.slug}
                   onChange={(e) => handleSelectCase(e.target.value)}
-                  className="w-full rounded-md border border-white/[0.08] bg-[#040508] px-3 py-2 text-sm text-[#ECEEF2] focus:border-[#C9A66B]/60 focus:outline-none transition-colors duration-300"
+                  className="w-full rounded border border-[#EFE4CE]/15 bg-[#07070B] px-3 py-2 text-sm text-[#F3EDE0] focus:border-[#A3E635]/65 focus:outline-none transition-colors duration-300"
                 >
                   {MYSTERIES.map((m) => (
                     <option key={m.slug} value={m.slug}>
@@ -199,7 +205,7 @@ export function InvestigationRoomPage() {
               <button
                 type="button"
                 onClick={() => setHintsOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[#C9A66B]/30 bg-[#0A0B10] px-3.5 py-2 text-xs font-medium text-[#DFBE7D] hover:border-[#C9A66B]/60 transition-all duration-300"
+                className="inline-flex items-center gap-1.5 rounded border border-[#A3E635]/40 bg-[#121D14] px-3.5 py-2 text-xs font-bold text-[#BEF264] hover:bg-[#192A1C] transition-all duration-300"
               >
                 <Lightbulb className="h-3.5 w-3.5" />
                 Hints ({state.revealedHintLevel})
@@ -209,7 +215,7 @@ export function InvestigationRoomPage() {
                 type="button"
                 onClick={resetCaseProgress}
                 title="Reset local progress for this case"
-                className="inline-flex items-center gap-1.5 rounded-md border border-white/[0.08] bg-[#0A0B10] px-3 py-2 text-xs text-[#8E96A8] hover:border-[#A64444]/50 hover:text-[#ECEEF2] transition-all duration-300"
+                className="inline-flex items-center gap-1.5 rounded border border-[#EFE4CE]/15 bg-[#11101A] px-3 py-2 text-xs text-[#9DA3B4] hover:border-[#D9534F]/60 hover:text-[#FCA5A5] transition-all duration-300"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 Reset
@@ -218,29 +224,30 @@ export function InvestigationRoomPage() {
           </div>
 
           {/* Active Case Summary Strip */}
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-y border-white/[0.06] bg-[#0A0B10]/60 px-4 py-3.5">
+          <div className="ua-scrapbook-card relative mt-5 flex flex-wrap items-center justify-between gap-4 rounded-lg px-4 py-3.5">
+            <PushPin color="#D9534F" className="hidden sm:block absolute top-2.5 right-2.5" />
             <div className="flex items-center gap-4 min-w-0">
               <img
                 src={mystery.heroImage}
                 alt={mystery.imageAlt}
-                className="h-14 w-20 shrink-0 rounded-md border border-white/10 object-cover brightness-90"
+                className="h-14 w-20 shrink-0 rounded border border-[#EFE4CE]/20 object-cover"
               />
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono-archive text-[10px] font-semibold uppercase tracking-wider text-[#7B93B8]">
+                  <span className="font-typewriter text-[10px] font-bold uppercase tracking-wider text-[#E68A3C]">
                     {category ? `${category.number}. ${category.name}` : mystery.category}
                   </span>
                   <EvidenceBadge status={mystery.evidenceStatus} />
-                  <span className="font-mono-archive rounded border border-white/[0.08] bg-[#040508] px-2 py-0.5 text-[10px] uppercase text-[#C9A66B]">
+                  <span className="font-typewriter rounded border border-[#A3E635]/35 bg-[#07070B] px-2 py-0.5 text-[10px] uppercase text-[#A3E635]">
                     {state.difficulty}
                   </span>
                 </div>
-                <h2 className="mt-1 truncate font-editorial text-xl font-semibold text-[#ECEEF2]">
+                <h2 className="mt-1 truncate font-display-weird text-xl font-bold text-[#F3EDE0]">
                   {mystery.title}
                 </h2>
-                <div className="font-mono-archive flex flex-wrap items-center gap-3 text-[11px] text-[#8E96A8]">
+                <div className="font-typewriter flex flex-wrap items-center gap-3 text-[11px] text-[#9DA3B4]">
                   <span className="inline-flex items-center gap-1">
-                    <MapPin className="h-3 w-3 text-[#C9A66B]" />
+                    <MapPin className="h-3 w-3 text-[#E68A3C]" />
                     {mystery.locationName}
                   </span>
                   <span>· {evidenceCards.length} Exhibits</span>
@@ -252,7 +259,7 @@ export function InvestigationRoomPage() {
 
             <Link
               to={`/investigation/${mystery.slug}`}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#C9A66B] hover:text-[#DFBE7D] transition-colors duration-300"
+              className="font-typewriter mr-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#A3E635] hover:text-[#EFE4CE] transition-colors duration-300"
             >
               Read Full Dossier
               <ArrowRight className="h-3.5 w-3.5" />
@@ -262,7 +269,7 @@ export function InvestigationRoomPage() {
           {/* 6-Section Room Navigation */}
           <nav
             aria-label="Investigation Room Sections"
-            className="mt-5 flex flex-wrap gap-1 border-b border-white/[0.06]"
+            className="mt-5 flex flex-wrap gap-1 border-b border-dashed border-[#EFE4CE]/15"
             role="tablist"
           >
             {ROOM_SECTIONS.map((sec) => {
@@ -275,20 +282,20 @@ export function InvestigationRoomPage() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => navigateSection(sec.id)}
-                  className={`relative inline-flex items-center gap-2 px-3.5 py-2.5 text-xs font-medium transition-colors duration-300 ${
+                  className={`relative inline-flex items-center gap-2 px-3.5 py-2.5 text-xs font-semibold transition-colors duration-300 ${
                     active
-                      ? 'text-[#DFBE7D]'
-                      : 'text-[#8E96A8] hover:text-[#ECEEF2]'
+                      ? 'text-[#A3E635]'
+                      : 'text-[#9DA3B4] hover:text-[#EFE4CE]'
                   }`}
                 >
-                  <span className="font-mono-archive text-[10px] opacity-60">{sec.number}</span>
+                  <span className="font-typewriter text-[10px] opacity-70">{sec.number}</span>
                   <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                   {sec.label}
                   {active && (
                     <motion.span
                       layoutId="room-active-tab"
                       transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-                      className="absolute inset-x-2 bottom-0 h-[1.5px] bg-[#C9A66B]"
+                      className="absolute inset-x-2 bottom-0 h-[2px] bg-[#A3E635]"
                     />
                   )}
                 </button>

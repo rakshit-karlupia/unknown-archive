@@ -62,10 +62,10 @@ const REGION_PRESETS: Array<{ label: string; vb: ViewBox }> = [
 ];
 
 const STATUS_COLOR: Record<EvidenceStatus, string> = {
-  VERIFIED: '#34D399',
-  UNRESOLVED: '#6C9EFF',
-  DEBATED: '#D4A853',
-  UNSUPPORTED: '#E05252',
+  VERIFIED: '#A3E635',
+  UNRESOLVED: '#E68A3C',
+  DEBATED: '#EFE4CE',
+  UNSUPPORTED: '#D9534F',
 };
 
 export function GlobalMapPage() {
@@ -198,24 +198,24 @@ export function GlobalMapPage() {
       {/* Header */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <span className="font-mono-archive text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D4A853]">
-            Geospatial Investigation Atlas // Natural Earth 110m
+          <span className="font-typewriter text-[11px] font-bold uppercase tracking-[0.18em] text-[#A3E635]">
+            Pinboard Atlas // Natural Earth 110m Coordinates
           </span>
-          <h1 className="mt-2 font-editorial text-4xl font-semibold text-white sm:text-5xl">
+          <h1 className="mt-2 font-display-weird text-4xl font-bold text-[#F3EDE0] sm:text-5xl">
             Global Mystery Map
           </h1>
-          <p className="mt-2 max-w-2xl text-sm text-[#9AA5BE]">
+          <p className="mt-2 max-w-2xl text-sm text-[#9DA3B4]">
             Verified archive coordinates across every dossier. Scroll to zoom, drag to pan, or
-            select any marker to inspect its case file.
+            select any investigation pin to inspect its case file.
           </p>
         </div>
 
-        <div className="inline-flex rounded-lg border border-white/12 bg-[#0F1420] p-1 text-xs">
+        <div className="inline-flex rounded border border-[#EFE4CE]/15 bg-[#11101A] p-1 text-xs">
           <button
             type="button"
             onClick={() => setColorMode('status')}
-            className={`rounded-md px-3 py-1.5 font-medium transition-colors ${
-              colorMode === 'status' ? 'bg-[#1A2234] text-[#D4A853]' : 'text-[#9AA5BE] hover:text-white'
+            className={`rounded px-3 py-1.5 font-medium transition-colors ${
+              colorMode === 'status' ? 'bg-[#1D182E] text-[#A3E635]' : 'text-[#9DA3B4] hover:text-white'
             }`}
           >
             Color by Evidence
@@ -223,8 +223,8 @@ export function GlobalMapPage() {
           <button
             type="button"
             onClick={() => setColorMode('category')}
-            className={`rounded-md px-3 py-1.5 font-medium transition-colors ${
-              colorMode === 'category' ? 'bg-[#1A2234] text-[#D4A853]' : 'text-[#9AA5BE] hover:text-white'
+            className={`rounded px-3 py-1.5 font-medium transition-colors ${
+              colorMode === 'category' ? 'bg-[#1D182E] text-[#A3E635]' : 'text-[#9DA3B4] hover:text-white'
             }`}
           >
             Color by Category
@@ -233,7 +233,7 @@ export function GlobalMapPage() {
       </div>
 
       {/* Filters & Region Presets */}
-      <div className="mt-6 rounded-xl border border-white/10 bg-[#0F1420] p-4 space-y-3">
+      <div className="ua-dossier-surface mt-6 rounded-lg p-4 space-y-3">
         <div className="grid gap-3 md:grid-cols-4">
           <div className="relative md:col-span-2">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#D4A853]" />

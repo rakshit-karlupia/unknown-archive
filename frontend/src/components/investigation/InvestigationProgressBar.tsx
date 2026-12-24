@@ -128,33 +128,33 @@ export function InvestigationProgressBar({
         };
 
   return (
-    <div className="rounded-xl border border-white/10 bg-[#0F1420] p-4 space-y-3">
+    <div className="ua-dossier-surface rounded-lg p-4 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <span className="font-mono-archive text-[10px] font-semibold uppercase tracking-widest text-[#D4A853]">
+          <span className="font-typewriter text-[10px] font-bold uppercase tracking-widest text-[#A3E635]">
             Case Progress
           </span>
-          <span className="font-mono-archive rounded border border-white/10 bg-[#080B12] px-2 py-0.5 text-[10px] text-[#CBD5E1]">
+          <span className="font-typewriter rounded border border-[#EFE4CE]/12 bg-[#07070B] px-2 py-0.5 text-[10px] text-[#CBD5E1]">
             {completedSteps}/{items.length} Steps ({pct}%)
           </span>
         </div>
 
         <div className="flex items-center gap-2">
-          <Award className="h-4 w-4 text-[#D4A853]" aria-hidden="true" />
+          <Award className="h-4 w-4 text-[#A3E635]" aria-hidden="true" />
           <span className="font-mono-archive text-xs text-[#CBD5E1]">
-            <strong className="text-[#D4A853]">{scoreSummary.totalPoints}</strong> /{' '}
+            <strong className="text-[#A3E635]">{scoreSummary.totalPoints}</strong> /{' '}
             {scoreSummary.maxPoints} pts
           </span>
-          <span className="font-mono-archive hidden sm:inline-block rounded bg-[#D4A853]/12 px-2 py-0.5 text-[10px] font-semibold text-[#D4A853]">
+          <span className="font-typewriter hidden sm:inline-block rounded bg-[#A3E635]/15 px-2 py-0.5 text-[10px] font-bold text-[#BEF264]">
             {scoreSummary.rankLabel}
           </span>
         </div>
       </div>
 
       {/* Progress bar */}
-      <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#080B12]">
+      <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#07070B]">
         <div
-          className="h-full rounded-full bg-gradient-to-r from-[#6C9EFF] via-[#D4A853] to-emerald-400 transition-all duration-300"
+          className="h-full rounded-full bg-gradient-to-r from-[#E68A3C] via-[#A3E635] to-[#BEF264] transition-all duration-300"
           style={{ width: `${Math.max(4, pct)}%` }}
         />
       </div>

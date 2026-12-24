@@ -11,8 +11,10 @@ import {
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { fetchCategories, fetchMysteries } from '../api/client';
+import { ArchiveStamp, HandwrittenNote } from '../components/auth/ArchiveStamp';
 import { EvidenceBadge } from '../components/EvidenceBadge';
 import { MysteryCard } from '../components/MysteryCard';
+import { PushPin } from '../components/MysteryDecor';
 import { CATEGORIES, EVIDENCE_DEFINITIONS, MYSTERIES } from '../data';
 import { useBookmarks } from '../hooks/useBookmarks';
 import type { CategoryInfo, EvidenceStatus, MysteryInvestigation } from '../types/archive';
@@ -116,40 +118,50 @@ export function ExplorePage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       {/* Header */}
-      <div className="max-w-3xl">
-        <span className="font-mono-archive text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D4A853]">
-          Investigative Case Index // {mysteries.length} Files
-        </span>
-        <h1 className="mt-2 font-editorial text-4xl font-semibold text-white sm:text-5xl">
-          Explore Mysteries
-        </h1>
-        <p className="mt-3 text-base leading-relaxed text-[#CBD5E1]">
-          Search and filter {mysteries.length} structured dossiers across classified operations,
-          time anomalies, secret societies, unsolved disappearances, and science.
-        </p>
+      <div className="flex flex-wrap items-end justify-between gap-6">
+        <div className="max-w-3xl">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="font-typewriter text-[11px] font-bold uppercase tracking-[0.18em] text-[#A3E635]">
+              Cabinet Drawer 01–12 // {mysteries.length} Case Files
+            </span>
+            <ArchiveStamp label="OPEN FILES" tone="amber" tilt={-2} />
+          </div>
+          <h1 className="mt-2 font-display-weird text-4xl font-bold text-[#F3EDE0] sm:text-5xl">
+            Explore Mysteries
+          </h1>
+          <p className="mt-3 text-base leading-relaxed text-[#B6BDCE]">
+            Search and filter {mysteries.length} structured dossiers across classified operations,
+            time anomalies, secret societies, unsolved disappearances, and science.
+          </p>
+        </div>
+
+        <HandwrittenNote tilt={2} className="hidden lg:block max-w-[210px]">
+          Cases that make absolutely no sense—sorted neatly for once.
+        </HandwrittenNote>
       </div>
 
       {/* Featured Spotlight */}
       {spotlight && !hasActiveFilter && (
-        <section className="mt-9 overflow-hidden rounded-xl border border-white/12 bg-[#0F1420]">
+        <section className="ua-scrapbook-card relative mt-9 overflow-hidden rounded-lg">
+          <PushPin color="#D9534F" className="hidden sm:block absolute top-3 right-3 z-10" />
           <div className="grid lg:grid-cols-12">
-            <div className="relative lg:col-span-5 min-h-[230px] bg-[#080B12]">
+            <div className="relative lg:col-span-5 min-h-[230px] bg-[#07070B]">
               <img
                 src={spotlight.heroImage}
                 alt={spotlight.imageAlt}
                 className="h-full w-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#0F1420]/95 hidden lg:block" />
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#11101A]/95 hidden lg:block" />
             </div>
             <div className="flex flex-col justify-center p-7 sm:p-9 lg:col-span-7">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="font-mono-archive inline-flex items-center gap-1.5 rounded-md border border-[#D4A853]/35 bg-[#D4A853]/12 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#D4A853]">
+                <span className="font-typewriter inline-flex items-center gap-1.5 rounded-sm border border-[#A3E635]/40 bg-[#A3E635]/12 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#BEF264]">
                   <Star className="h-3.5 w-3.5" aria-hidden="true" />
-                  Featured Case File
+                  Spotlight Case File
                 </span>
                 <EvidenceBadge status={spotlight.evidenceStatus} showPlainLabel />
               </div>
-              <h2 className="mt-4 font-editorial text-2xl sm:text-3xl font-semibold text-white">
+              <h2 className="mt-4 font-display-weird text-2xl sm:text-3xl font-bold text-[#F3EDE0]">
                 {spotlight.title}
               </h2>
               <p className="mt-2 text-sm sm:text-[15px] leading-relaxed text-[#CBD5E1]">
@@ -158,12 +170,12 @@ export function ExplorePage() {
               <div className="mt-6 flex flex-wrap items-center gap-4">
                 <Link
                   to={`/investigation/${spotlight.slug}`}
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#D4A853] px-5 py-2.5 text-sm font-semibold text-[#080B12] hover:bg-[#e3ba68] transition-colors"
+                  className="inline-flex items-center gap-2 rounded border border-[#A3E635] bg-[#A3E635] px-5 py-2.5 text-sm font-bold text-[#07070B] hover:bg-[#BEF264] transition-colors"
                 >
-                  Open Investigation
+                  Inspect Case File
                   <ArrowRight className="h-4 w-4" />
                 </Link>
-                <span className="font-mono-archive text-xs text-[#9AA5BE]">
+                <span className="font-typewriter text-xs text-[#E68A3C]">
                   {spotlight.locationName} · {spotlight.readingTimeMinutes} min read
                 </span>
               </div>
@@ -178,10 +190,10 @@ export function ExplorePage() {
           <button
             type="button"
             onClick={() => setCategory('')}
-            className={`rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors ${
+            className={`rounded border px-3 py-1.5 text-xs font-bold transition-colors ${
               category === ''
-                ? 'border-[#D4A853] bg-[#D4A853] text-[#080B12]'
-                : 'border-white/12 bg-[#0F1420] text-[#CBD5E1] hover:border-[#D4A853]/50 hover:text-white'
+                ? 'border-[#A3E635] bg-[#A3E635] text-[#07070B]'
+                : 'border-[#EFE4CE]/15 bg-[#11101A] text-[#CBD5E1] hover:border-[#A3E635]/50 hover:text-white'
             }`}
           >
             All Categories ({mysteries.length})
@@ -193,10 +205,10 @@ export function ExplorePage() {
                 key={c.slug}
                 type="button"
                 onClick={() => setCategory(active ? '' : c.slug)}
-                className={`rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
+                className={`rounded border px-3 py-1.5 text-xs font-medium transition-colors ${
                   active
-                    ? 'border-[#6C9EFF] bg-[#6C9EFF] text-[#080B12] font-semibold'
-                    : 'border-white/12 bg-[#0F1420] text-[#CBD5E1] hover:border-[#6C9EFF]/50 hover:text-white'
+                    ? 'border-[#E68A3C] bg-[#E68A3C] text-[#07070B] font-bold'
+                    : 'border-[#EFE4CE]/15 bg-[#11101A] text-[#CBD5E1] hover:border-[#E68A3C]/60 hover:text-white'
                 }`}
               >
                 {c.number}. {c.name}
@@ -207,8 +219,8 @@ export function ExplorePage() {
 
         {/* Quick Evidence Rating Pills + Bookmark Filter */}
         <div className="flex flex-wrap items-center gap-2">
-          <span className="font-mono-archive text-[11px] font-semibold uppercase tracking-wider text-[#9AA5BE] mr-1">
-            Classification:
+          <span className="font-typewriter text-[11px] font-bold uppercase tracking-wider text-[#9DA3B4] mr-1">
+            Stamp:
           </span>
           {EVIDENCE_OPTIONS.map((opt) => {
             const active = evidenceStatus === opt.value;
@@ -218,10 +230,10 @@ export function ExplorePage() {
                 key={opt.label}
                 type="button"
                 onClick={() => setEvidenceStatus(opt.value)}
-                className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1 text-xs font-medium transition-colors ${
+                className={`inline-flex items-center gap-1.5 rounded border px-3 py-1 text-xs font-medium transition-colors ${
                   active
-                    ? 'border-[#D4A853] bg-[#D4A853]/15 text-[#D4A853]'
-                    : 'border-white/10 bg-[#080B12] text-[#9AA5BE] hover:border-white/25 hover:text-white'
+                    ? 'border-[#A3E635] bg-[#A3E635]/15 text-[#BEF264]'
+                    : 'border-[#EFE4CE]/12 bg-[#07070B] text-[#9DA3B4] hover:border-[#EFE4CE]/30 hover:text-white'
                 }`}
               >
                 {dot && (
@@ -239,10 +251,10 @@ export function ExplorePage() {
           <button
             type="button"
             onClick={() => setOnlyBookmarked((v) => !v)}
-            className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1 text-xs font-medium transition-colors ${
+            className={`inline-flex items-center gap-1.5 rounded border px-3 py-1 text-xs font-medium transition-colors ${
               onlyBookmarked
-                ? 'border-[#D4A853] bg-[#D4A853]/15 text-[#D4A853]'
-                : 'border-white/10 bg-[#080B12] text-[#9AA5BE] hover:border-white/25 hover:text-white'
+                ? 'border-[#A3E635] bg-[#A3E635]/15 text-[#BEF264]'
+                : 'border-[#EFE4CE]/12 bg-[#07070B] text-[#9DA3B4] hover:border-[#EFE4CE]/30 hover:text-white'
             }`}
           >
             <Bookmark className={`h-3 w-3 ${onlyBookmarked ? 'fill-current' : ''}`} />
@@ -254,12 +266,12 @@ export function ExplorePage() {
       {/* Filter & Controls Toolbar */}
       <section
         aria-label="Search and sort mysteries"
-        className="mt-5 rounded-xl border border-white/10 bg-[#0F1420] p-4 sm:p-5"
+        className="ua-dossier-surface mt-5 rounded-lg p-4 sm:p-5"
       >
         <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
           <div className="relative lg:col-span-2">
             <Search
-              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#D4A853]"
+              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#A3E635]"
               aria-hidden="true"
             />
             <input
@@ -268,7 +280,7 @@ export function ExplorePage() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Filter by title, location, region, or keyword (e.g., Area 51, Titor, Roanoke)..."
               aria-label="Search mysteries by title or location"
-              className="w-full rounded-lg border border-white/12 bg-[#080B12] py-2.5 pr-3 pl-10 text-sm text-white placeholder-[#68748F] focus:border-[#D4A853] focus:outline-none"
+              className="w-full rounded border border-[#EFE4CE]/15 bg-[#07070B] py-2.5 pr-3 pl-10 text-sm text-[#F3EDE0] placeholder-[#686E82] focus:border-[#A3E635] focus:outline-none"
             />
           </div>
 
@@ -276,7 +288,7 @@ export function ExplorePage() {
             value={region}
             onChange={(e) => setRegion(e.target.value)}
             aria-label="Filter by geographical region"
-            className="rounded-lg border border-white/12 bg-[#080B12] px-3 py-2.5 text-sm text-white focus:border-[#D4A853] focus:outline-none"
+            className="rounded border border-[#EFE4CE]/15 bg-[#07070B] px-3 py-2.5 text-sm text-[#F3EDE0] focus:border-[#A3E635] focus:outline-none"
           >
             <option value="">All Regions</option>
             {regions.map((r) => (
@@ -290,7 +302,7 @@ export function ExplorePage() {
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as 'popular' | 'recent' | 'title')}
             aria-label="Sort investigations"
-            className="rounded-lg border border-white/12 bg-[#080B12] px-3 py-2.5 text-sm text-white focus:border-[#D4A853] focus:outline-none"
+            className="rounded border border-[#EFE4CE]/15 bg-[#07070B] px-3 py-2.5 text-sm text-[#F3EDE0] focus:border-[#A3E635] focus:outline-none"
           >
             <option value="popular">Sort: Most Explored</option>
             <option value="recent">Sort: Recently Updated</option>
@@ -298,17 +310,17 @@ export function ExplorePage() {
           </select>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/8 pt-3.5 text-xs">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-dashed border-[#EFE4CE]/12 pt-3.5 text-xs">
           <div className="flex items-center gap-3 text-[#CBD5E1]">
-            <span className="font-mono-archive">
-              SHOWING <strong className="text-white">{displayed.length}</strong> /{' '}
+            <span className="font-typewriter">
+              SHOWING <strong className="text-[#A3E635]">{displayed.length}</strong> /{' '}
               <strong className="text-white">{filtered.length}</strong> MATCHING FILES
             </span>
             {hasActiveFilter && (
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex items-center gap-1 font-semibold text-[#D4A853] hover:underline"
+                className="inline-flex items-center gap-1 font-semibold text-[#E68A3C] hover:underline"
               >
                 <RotateCcw className="h-3 w-3" />
                 Clear all filters
@@ -316,14 +328,14 @@ export function ExplorePage() {
             )}
           </div>
 
-          <div className="inline-flex rounded-lg border border-white/12 bg-[#080B12] p-0.5">
+          <div className="inline-flex rounded border border-[#EFE4CE]/15 bg-[#07070B] p-0.5">
             <button
               type="button"
               onClick={() => setLayout('grid')}
               aria-label="Grid view"
               aria-pressed={layout === 'grid'}
-              className={`rounded-md p-1.5 transition-colors ${
-                layout === 'grid' ? 'bg-[#171F31] text-[#D4A853]' : 'text-[#9AA5BE]'
+              className={`rounded p-1.5 transition-colors ${
+                layout === 'grid' ? 'bg-[#1D182E] text-[#A3E635]' : 'text-[#9DA3B4]'
               }`}
             >
               <LayoutGrid className="h-4 w-4" />
@@ -333,8 +345,8 @@ export function ExplorePage() {
               onClick={() => setLayout('list')}
               aria-label="List view"
               aria-pressed={layout === 'list'}
-              className={`rounded-md p-1.5 transition-colors ${
-                layout === 'list' ? 'bg-[#171F31] text-[#D4A853]' : 'text-[#9AA5BE]'
+              className={`rounded p-1.5 transition-colors ${
+                layout === 'list' ? 'bg-[#1D182E] text-[#A3E635]' : 'text-[#9DA3B4]'
               }`}
             >
               <List className="h-4 w-4" />
@@ -345,14 +357,14 @@ export function ExplorePage() {
 
       {/* Results */}
       {filtered.length === 0 ? (
-        <div className="mt-12 rounded-xl border border-white/10 bg-[#0F1420] p-12 text-center">
-          <SearchX className="mx-auto h-10 w-10 text-[#E05252]" aria-hidden="true" />
-          <h3 className="mt-3 font-editorial text-2xl font-semibold text-white">
-            No Matching Case Files Found
+        <div className="ua-scrapbook-card mt-12 rounded-lg p-12 text-center">
+          <SearchX className="mx-auto h-10 w-10 text-[#D9534F]" aria-hidden="true" />
+          <h3 className="mt-3 font-display-weird text-2xl font-bold text-[#F3EDE0]">
+            File Cabinet Empty for That Query
           </h3>
-          <p className="mt-2 max-w-md mx-auto text-sm text-[#9AA5BE]">
-            No dossiers matched your current combination of search terms, region, or evidence
-            classification filters.
+          <p className="mt-2 max-w-md mx-auto text-sm text-[#9DA3B4]">
+            No dossiers matched your current combination of search terms, region, or stamp filters.
+            Maybe the ghost hid them?
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
             {['Area 51', 'Somerton Man', 'MKUltra', 'Voynich'].map((term) => (
@@ -363,7 +375,7 @@ export function ExplorePage() {
                   resetFilters();
                   setQuery(term);
                 }}
-                className="rounded-md border border-white/12 bg-[#080B12] px-3 py-1.5 text-xs text-[#CBD5E1] hover:border-[#D4A853]/50 hover:text-white"
+                className="rounded border border-[#EFE4CE]/15 bg-[#07070B] px-3 py-1.5 text-xs text-[#CBD5E1] hover:border-[#A3E635]/50 hover:text-white"
               >
                 Try &ldquo;{term}&rdquo;
               </button>
@@ -372,7 +384,7 @@ export function ExplorePage() {
           <button
             type="button"
             onClick={resetFilters}
-            className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#D4A853] px-5 py-2.5 text-sm font-semibold text-[#080B12]"
+            className="mt-6 inline-flex items-center gap-2 rounded bg-[#A3E635] px-5 py-2.5 text-sm font-bold text-[#07070B]"
           >
             <RotateCcw className="h-4 w-4" />
             Reset &amp; Show All {mysteries.length} Files
@@ -399,14 +411,14 @@ export function ExplorePage() {
               <button
                 type="button"
                 onClick={() => setVisibleLimit((v) => v + PAGE_SIZE)}
-                className="rounded-lg border border-[#D4A853]/45 bg-[#0F1420] px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-[#D4A853] hover:bg-[#151C2C]"
+                className="rounded border border-[#A3E635]/45 bg-[#11101A] px-6 py-3 text-sm font-semibold text-[#F3EDE0] transition-colors hover:border-[#A3E635] hover:bg-[#1B1628]"
               >
                 Load {Math.min(PAGE_SIZE, filtered.length - visibleLimit)} More Dossiers
               </button>
               <button
                 type="button"
                 onClick={() => setVisibleLimit(filtered.length)}
-                className="rounded-lg border border-white/12 bg-[#080B12] px-5 py-3 text-sm font-medium text-[#D4A853] hover:border-[#D4A853]/45"
+                className="rounded border border-[#EFE4CE]/15 bg-[#07070B] px-5 py-3 text-sm font-medium text-[#A3E635] hover:border-[#A3E635]/45"
               >
                 Show All ({filtered.length})
               </button>

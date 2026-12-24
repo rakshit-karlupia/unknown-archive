@@ -3,6 +3,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { fetchApiStatus, fetchSources, type ApiStatus } from '../api/client';
 import { AIResearchAssistant } from '../components/AIResearchAssistant';
+import { ArchiveStamp } from '../components/auth/ArchiveStamp';
+import { PushPin } from '../components/MysteryDecor';
 import { MYSTERIES, RESEARCH_SOURCES } from '../data';
 import type { RecordTier, ResearchSource, SourceType } from '../types/archive';
 
@@ -64,38 +66,43 @@ export function ResearchLibraryPage() {
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-12">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="max-w-3xl">
-          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#E5B66A]">
-            Primary Records &amp; Peer-Reviewed Literature
-          </span>
-          <h1 className="mt-2 font-editorial text-4xl font-semibold text-white sm:text-5xl">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="font-typewriter text-xs font-bold uppercase tracking-[0.18em] text-[#E68A3C]">
+              Primary Records &amp; Peer-Reviewed Literature
+            </span>
+            <ArchiveStamp label="VERIFIED CITATIONS" tone="lime" tilt={-2} />
+          </div>
+          <h1 className="mt-2 font-display-weird text-4xl font-bold text-[#F3EDE0] sm:text-5xl">
             Research Library
           </h1>
-          <p className="mt-3 text-sm leading-relaxed text-[#A8B3CF] sm:text-base">
+          <p className="mt-3 text-sm leading-relaxed text-[#B6BDCE] sm:text-base">
             Every claim in The Unknown Archive traces back to verifiable primary documents,
             peer-reviewed scientific papers, official investigation reports, and open research
-            datasets. Original records are explicitly distinguished from secondary commentary.
+            datasets.
           </p>
         </div>
 
         {apiStatus && (
-          <div className="rounded-xl border border-white/10 bg-[#121A2B] px-4 py-2.5 text-xs text-[#A8B3CF]">
-            <div className="flex items-center gap-2 font-semibold text-white">
-              <Database className="h-3.5 w-3.5 text-[#6C9EFF]" />
+          <div className="ua-scrapbook-card rounded-lg px-4 py-2.5 text-xs text-[#9DA3B4]">
+            <div className="flex items-center gap-2 font-semibold text-[#F3EDE0]">
+              <Database className="h-3.5 w-3.5 text-[#A3E635]" />
               <span>
                 {apiStatus.backendOnline ? 'Live FastAPI Archive Connected' : 'Local Verified Index'}
               </span>
             </div>
-            <div className="mt-0.5 text-[11px]">{apiStatus.databaseMode}</div>
+            <div className="font-typewriter mt-0.5 text-[10px] text-[#E68A3C]">
+              {apiStatus.databaseMode}
+            </div>
           </div>
         )}
       </div>
 
       {/* Filters */}
-      <section className="rounded-2xl border border-white/10 bg-[#121A2B] p-5">
+      <section className="ua-dossier-surface rounded-lg p-5">
         <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
           <div className="relative">
             <Search
-              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#6C9EFF]"
+              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#A3E635]"
               aria-hidden="true"
             />
             <input
@@ -104,7 +111,7 @@ export function ResearchLibraryPage() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search title, author, NASA, Nature..."
               aria-label="Search research library"
-              className="w-full rounded-xl border border-white/12 bg-[#0B1020] py-2.5 pr-3 pl-10 text-sm text-white placeholder-[#7D89A8] focus:border-[#6C9EFF] focus:outline-none"
+              className="w-full rounded border border-[#EFE4CE]/15 bg-[#07070B] py-2.5 pr-3 pl-10 text-sm text-[#F3EDE0] placeholder-[#686E82] focus:border-[#A3E635] focus:outline-none"
             />
           </div>
 
@@ -112,7 +119,7 @@ export function ResearchLibraryPage() {
             value={sourceType}
             onChange={(e) => setSourceType(e.target.value as '' | SourceType)}
             aria-label="Filter by source type"
-            className="rounded-xl border border-white/12 bg-[#0B1020] px-3 py-2.5 text-sm text-white"
+            className="rounded border border-[#EFE4CE]/15 bg-[#07070B] px-3 py-2.5 text-sm text-[#F3EDE0]"
           >
             <option value="">All Source Types</option>
             {SOURCE_TYPES.map((t) => (
@@ -126,7 +133,7 @@ export function ResearchLibraryPage() {
             value={recordTier}
             onChange={(e) => setRecordTier(e.target.value as '' | RecordTier)}
             aria-label="Filter by record classification"
-            className="rounded-xl border border-white/12 bg-[#0B1020] px-3 py-2.5 text-sm text-white"
+            className="rounded border border-[#EFE4CE]/15 bg-[#07070B] px-3 py-2.5 text-sm text-[#F3EDE0]"
           >
             <option value="">Primary &amp; Secondary (All)</option>
             {RECORD_TIERS.map((tier) => (
@@ -140,7 +147,7 @@ export function ResearchLibraryPage() {
             value={mysterySlug}
             onChange={(e) => setMysterySlug(e.target.value)}
             aria-label="Filter by related investigation"
-            className="rounded-xl border border-white/12 bg-[#0B1020] px-3 py-2.5 text-sm text-white"
+            className="rounded border border-[#EFE4CE]/15 bg-[#07070B] px-3 py-2.5 text-sm text-[#F3EDE0]"
           >
             <option value="">All Related Mysteries</option>
             {MYSTERIES.map((m) => (
@@ -151,16 +158,16 @@ export function ResearchLibraryPage() {
           </select>
         </div>
 
-        <div className="mt-4 flex items-center justify-between border-t border-white/8 pt-3 text-xs text-[#A8B3CF]">
-          <span>
-            Displaying <strong className="text-white">{filtered.length}</strong> of {sources.length}{' '}
-            indexed records
+        <div className="mt-4 flex items-center justify-between border-t border-dashed border-[#EFE4CE]/12 pt-3 text-xs text-[#9DA3B4]">
+          <span className="font-typewriter">
+            DISPLAYING <strong className="text-[#A3E635]">{filtered.length}</strong> OF{' '}
+            {sources.length} INDEXED RECORDS
           </span>
           {(query || sourceType || recordTier || mysterySlug) && (
             <button
               type="button"
               onClick={reset}
-              className="inline-flex items-center gap-1 text-[#E5B66A] hover:underline"
+              className="inline-flex items-center gap-1 font-semibold text-[#E68A3C] hover:underline"
             >
               <RotateCcw className="h-3 w-3" />
               Reset filters
@@ -171,12 +178,12 @@ export function ResearchLibraryPage() {
 
       {/* Sources Grid */}
       {filtered.length === 0 ? (
-        <div className="rounded-2xl border border-white/10 bg-[#121A2B] p-12 text-center">
-          <BookOpen className="mx-auto h-8 w-8 text-[#6C9EFF]" />
-          <h2 className="mt-3 font-editorial text-2xl font-semibold text-white">
+        <div className="ua-scrapbook-card rounded-lg p-12 text-center">
+          <BookOpen className="mx-auto h-8 w-8 text-[#E68A3C]" />
+          <h2 className="mt-3 font-display-weird text-2xl font-bold text-[#F3EDE0]">
             No Matching Records Found
           </h2>
-          <p className="mt-1 text-sm text-[#A8B3CF]">
+          <p className="mt-1 text-sm text-[#9DA3B4]">
             Adjust your filter criteria or clear the search query.
           </p>
         </div>
@@ -185,41 +192,42 @@ export function ResearchLibraryPage() {
           {filtered.map((src) => (
             <article
               key={src.id}
-              className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#121A2B] p-6 transition-colors hover:border-[#6C9EFF]/45"
+              className="ua-scrapbook-card relative flex flex-col justify-between rounded-lg p-6 transition-all hover:border-[#A3E635]/45"
             >
+              <PushPin color="#E68A3C" className="absolute top-3 right-3" />
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                <div className="flex flex-wrap items-center justify-between gap-2 pr-5 text-[11px]">
                   <span
-                    className={`rounded-full px-2.5 py-0.5 font-semibold ${
+                    className={`font-typewriter rounded-sm border px-2.5 py-0.5 font-bold ${
                       src.recordTier === 'Primary Record'
-                        ? 'bg-[#E5B66A]/15 text-[#E5B66A]'
+                        ? 'border-[#A3E635]/40 bg-[#121D14] text-[#BEF264]'
                         : src.recordTier === 'Secondary Commentary'
-                        ? 'bg-white/10 text-[#CBD6F0]'
-                        : 'bg-[#6C9EFF]/15 text-[#6C9EFF]'
+                        ? 'border-white/15 bg-white/5 text-[#CBD5E1]'
+                        : 'border-[#E68A3C]/40 bg-[#1F150E] text-[#FDBA74]'
                     }`}
                   >
                     {src.recordTier}
                   </span>
-                  <span className="text-[#A8B3CF]">
+                  <span className="font-mono-archive text-[#9DA3B4]">
                     {src.sourceType} • {src.publicationDate}
                   </span>
                 </div>
 
-                <h2 className="mt-3 font-editorial text-2xl font-semibold leading-snug text-white">
+                <h2 className="mt-3 font-display-weird text-2xl font-bold leading-snug text-[#F3EDE0]">
                   {src.title}
                 </h2>
-                <p className="mt-1 text-xs font-medium text-[#E5B66A]">{src.authorOrOrg}</p>
-                <p className="mt-3 text-sm leading-relaxed text-[#CBD6F0]">{src.summary}</p>
+                <p className="mt-1 text-xs font-semibold text-[#E68A3C]">{src.authorOrOrg}</p>
+                <p className="mt-3 text-sm leading-relaxed text-[#CBD5E1]">{src.summary}</p>
               </div>
 
-              <div className="mt-5 space-y-3 border-t border-white/8 pt-4 text-xs">
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[#A8B3CF]">
+              <div className="mt-5 space-y-3 border-t border-dashed border-[#EFE4CE]/12 pt-4 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[#9DA3B4]">
                   <span>Access: {src.accessInfo}</span>
                   <a
                     href={src.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-semibold text-[#6C9EFF] hover:underline"
+                    className="font-typewriter inline-flex items-center gap-1 font-bold text-[#A3E635] hover:underline"
                   >
                     Open Original Record
                     <ExternalLink className="h-3.5 w-3.5" />
@@ -232,7 +240,7 @@ export function ResearchLibraryPage() {
                       <Link
                         key={mSlug}
                         to={`/investigation/${mSlug}`}
-                        className="rounded-lg border border-white/10 bg-[#0B1020] px-2.5 py-1 text-[11px] text-[#CBD6F0] hover:border-[#E5B66A]/50 hover:text-white"
+                        className="rounded border border-[#EFE4CE]/15 bg-[#07070B] px-2.5 py-1 text-[11px] text-[#CBD5E1] hover:border-[#A3E635]/50 hover:text-white"
                       >
                         Dossier: {m?.title ?? mSlug}
                       </Link>

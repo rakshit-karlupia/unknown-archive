@@ -21,8 +21,10 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { fetchMysteryBySlug } from '../api/client';
 import { AIResearchAssistant } from '../components/AIResearchAssistant';
+import { ArchiveStamp, HandwrittenNote } from '../components/auth/ArchiveStamp';
 import { EvidenceBadge } from '../components/EvidenceBadge';
 import { MysteryCard } from '../components/MysteryCard';
+import { PeekingEye, PushPin } from '../components/MysteryDecor';
 import { ScientificCharts } from '../components/ScientificCharts';
 import { TheoryComparison } from '../components/TheoryComparison';
 import { ThreeVisualizer } from '../components/ThreeVisualizer';
@@ -57,8 +59,9 @@ function CollapsibleSection({
   return (
     <section
       id={id}
-      className="scroll-mt-24 rounded-xl border border-white/10 bg-[#0F1420] overflow-hidden"
+      className="ua-scrapbook-card relative scroll-mt-24 rounded-lg overflow-hidden"
     >
+      <PushPin color="#D9534F" className="hidden sm:block absolute top-4 right-14" />
       <button
         type="button"
         onClick={onToggle}
@@ -66,18 +69,20 @@ function CollapsibleSection({
         className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left transition-colors hover:bg-white/[0.02]"
       >
         <div className="flex items-center gap-3.5">
-          <span className="font-mono-archive rounded border border-[#D4A853]/35 bg-[#080B12] px-2.5 py-1 text-[11px] font-bold tracking-wider text-[#D4A853]">
+          <span className="font-typewriter rounded-sm border border-[#A3E635]/40 bg-[#07070B] px-2.5 py-1 text-[11px] font-bold tracking-wider text-[#A3E635]">
             {number}
           </span>
-          <h2 className="font-editorial text-2xl font-semibold text-white">{title}</h2>
+          <h2 className="font-display-weird text-2xl font-bold text-[#F3EDE0]">{title}</h2>
         </div>
         {open ? (
-          <ChevronUp className="h-5 w-5 shrink-0 text-[#9AA5BE]" />
+          <ChevronUp className="h-5 w-5 shrink-0 text-[#9DA3B4]" />
         ) : (
-          <ChevronDown className="h-5 w-5 shrink-0 text-[#9AA5BE]" />
+          <ChevronDown className="h-5 w-5 shrink-0 text-[#9DA3B4]" />
         )}
       </button>
-      {open && <div className="border-t border-white/8 px-6 py-6">{children}</div>}
+      {open && (
+        <div className="border-t border-dashed border-[#EFE4CE]/12 px-6 py-6">{children}</div>
+      )}
     </section>
   );
 }
@@ -168,36 +173,37 @@ export function InvestigationPage() {
   };
 
   return (
-    <article className="bg-[#080B12] pb-24">
+    <article className="bg-[#07070B] pb-24">
       {/* CASE FILE HEADER */}
-      <header className="relative isolate overflow-hidden border-b border-white/10">
+      <header className="relative isolate overflow-hidden border-b border-[#EFE4CE]/12">
         <div className="absolute inset-0 -z-10">
           <img
             src={mystery.heroImage}
             alt={mystery.imageAlt}
-            className="h-full w-full object-cover opacity-35"
+            className="h-full w-full object-cover opacity-30"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#080B12] via-[#080B12]/85 to-[#080B12]/65" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#07070B] via-[#0B0A14]/86 to-[#07070B]/70" />
         </div>
 
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <Link
               to="/explore"
-              className="font-mono-archive inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#9AA5BE] hover:text-[#D4A853] transition-colors"
+              className="font-typewriter inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#9DA3B4] hover:text-[#A3E635] transition-colors"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to Case Index
             </Link>
 
             <div className="flex flex-wrap items-center gap-2">
+              <PeekingEye label="inspecting dossier" className="hidden md:inline-flex mr-2" />
               <button
                 type="button"
                 onClick={() => toggleBookmark(mystery.slug)}
-                className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                className={`inline-flex items-center gap-1.5 rounded border px-3 py-1.5 text-xs font-semibold transition-colors ${
                   saved
-                    ? 'border-[#D4A853]/60 bg-[#D4A853]/15 text-[#D4A853]'
-                    : 'border-white/15 bg-[#0F1420]/90 text-[#CBD5E1] hover:border-[#D4A853]/50'
+                    ? 'border-[#A3E635]/60 bg-[#A3E635]/15 text-[#BEF264]'
+                    : 'border-[#EFE4CE]/15 bg-[#11101A]/90 text-[#CBD5E1] hover:border-[#A3E635]/50'
                 }`}
               >
                 <Bookmark className={`h-3.5 w-3.5 ${saved ? 'fill-current' : ''}`} />
@@ -205,7 +211,7 @@ export function InvestigationPage() {
               </button>
               <Link
                 to={`/investigation-room?case=${mystery.slug}`}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#6C9EFF]/40 bg-[#0F1420]/90 px-3 py-1.5 text-xs font-semibold text-[#6C9EFF] hover:border-[#6C9EFF] hover:text-white transition-colors"
+                className="inline-flex items-center gap-1.5 rounded border border-[#A3E635]/50 bg-[#A3E635] px-3.5 py-1.5 text-xs font-bold text-[#07070B] hover:bg-[#BEF264] transition-colors"
               >
                 <FolderKanban className="h-3.5 w-3.5" />
                 Open in Investigation Room
@@ -216,57 +222,59 @@ export function InvestigationPage() {
           <div className="mt-7 grid gap-8 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-8">
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="font-mono-archive rounded border border-[#D4A853]/35 bg-[#0F1420]/90 px-2.5 py-0.5 text-[11px] font-semibold tracking-wider text-[#D4A853]">
+                <span className="font-typewriter rounded-sm border border-[#A3E635]/40 bg-[#11101A]/90 px-2.5 py-0.5 text-[11px] font-bold tracking-wider text-[#A3E635]">
                   {caseCode}
                 </span>
                 <Link
                   to={`/explore?category=${mystery.category}`}
-                  className="rounded border border-white/15 bg-[#0F1420]/90 px-2.5 py-0.5 text-xs font-medium text-[#CBD5E1] hover:border-[#D4A853]/50"
+                  className="rounded border border-[#EFE4CE]/15 bg-[#11101A]/90 px-2.5 py-0.5 text-xs font-medium text-[#EFE4CE] hover:border-[#A3E635]/50"
                 >
                   {category ? `${category.number}. ${category.name}` : mystery.category}
                 </Link>
                 <EvidenceBadge status={mystery.evidenceStatus} showPlainLabel size="md" />
+                <ArchiveStamp label="ARCHIVED DOSSIER" tone="red" tilt={-3} />
               </div>
 
-              <h1 className="mt-4 font-editorial text-4xl font-semibold leading-tight text-white sm:text-5xl">
+              <h1 className="mt-4 font-display-weird text-4xl font-bold leading-tight text-[#F3EDE0] sm:text-5xl">
                 {mystery.title}
               </h1>
               <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#CBD5E1] sm:text-lg">
                 {mystery.subtitle}
               </p>
 
-              <div className="mt-6 flex flex-wrap items-center gap-5 text-xs text-[#9AA5BE]">
+              <div className="mt-6 flex flex-wrap items-center gap-5 text-xs text-[#9DA3B4]">
                 <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5 text-[#D4A853]" aria-hidden="true" />
+                  <MapPin className="h-3.5 w-3.5 text-[#E68A3C]" aria-hidden="true" />
                   {mystery.locationName}
                 </span>
                 <span className="font-mono-archive inline-flex items-center gap-1.5">
-                  <Compass className="h-3.5 w-3.5 text-[#6C9EFF]" aria-hidden="true" />
+                  <Compass className="h-3.5 w-3.5 text-[#A3E635]" aria-hidden="true" />
                   {mystery.coordinates.lat.toFixed(2)}°, {mystery.coordinates.lng.toFixed(2)}° (
                   {mystery.coordinates.precisionLabel})
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Clock className="h-3.5 w-3.5 text-[#6C9EFF]" aria-hidden="true" />
+                  <Clock className="h-3.5 w-3.5 text-[#E68A3C]" aria-hidden="true" />
                   {mystery.readingTimeMinutes} min read · Updated {mystery.updatedAt}
                 </span>
               </div>
             </div>
 
-            {/* Visual Exhibit Thumbnail */}
+            {/* Visual Exhibit Thumbnail (Pinned Polaroid Frame) */}
             <div className="lg:col-span-4">
               <button
                 type="button"
                 onClick={() => setLightboxOpen(true)}
-                className="group relative block w-full overflow-hidden rounded-xl border border-white/15 bg-[#0F1420] text-left"
+                className="group ua-scrapbook-card relative block w-full overflow-hidden rounded-lg text-left transition-transform hover:-rotate-1"
               >
+                <PushPin color="#D9534F" className="absolute top-2.5 right-2.5 z-10" />
                 <img
                   src={mystery.heroImage}
                   alt={mystery.imageAlt}
                   className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
-                <div className="flex items-center justify-between border-t border-white/10 bg-[#080B12]/90 px-3 py-2 text-[11px] text-[#9AA5BE]">
-                  <span className="font-mono-archive truncate">EXHIBIT-01 // {mystery.title}</span>
-                  <span className="inline-flex items-center gap-1 text-[#D4A853]">
+                <div className="flex items-center justify-between border-t border-dashed border-[#EFE4CE]/15 bg-[#07070B]/95 px-3 py-2 text-[11px] text-[#9DA3B4]">
+                  <span className="font-typewriter truncate">EXHIBIT-01 // {mystery.title}</span>
+                  <span className="font-typewriter inline-flex items-center gap-1 text-[#A3E635]">
                     <Maximize2 className="h-3 w-3" />
                     Inspect
                   </span>
@@ -285,22 +293,22 @@ export function InvestigationPage() {
             <div className="sticky top-22 space-y-4">
               <nav
                 aria-label="Dossier sections"
-                className="rounded-xl border border-white/10 bg-[#0F1420] p-4"
+                className="ua-scrapbook-card rounded-lg p-4"
               >
-                <div className="font-mono-archive mb-3 flex items-center justify-between border-b border-white/8 pb-2.5 text-[10px] font-semibold uppercase tracking-widest text-[#D4A853]">
+                <div className="font-typewriter mb-3 flex items-center justify-between border-b border-dashed border-[#EFE4CE]/12 pb-2.5 text-[10px] font-bold uppercase tracking-widest text-[#A3E635]">
                   <span>Case Sections</span>
                   <div className="flex gap-2">
                     <button
                       type="button"
                       onClick={() => setAllOpen(true)}
-                      className="text-[#6C9EFF] hover:underline"
+                      className="text-[#E68A3C] hover:underline"
                     >
                       All
                     </button>
                     <button
                       type="button"
                       onClick={() => setAllOpen(false)}
-                      className="text-[#9AA5BE] hover:underline"
+                      className="text-[#9DA3B4] hover:underline"
                     >
                       Min
                     </button>
@@ -314,7 +322,7 @@ export function InvestigationPage() {
                         onClick={() => {
                           if (!isSectionOpen(sec.id)) toggleSection(sec.id);
                         }}
-                        className="font-mono-archive block rounded-md px-2.5 py-1.5 text-xs text-[#9AA5BE] transition-colors hover:bg-white/[0.04] hover:text-[#D4A853]"
+                        className="font-typewriter block rounded px-2.5 py-1.5 text-xs text-[#9DA3B4] transition-colors hover:bg-white/[0.04] hover:text-[#A3E635]"
                       >
                         {sec.label}
                       </a>
@@ -323,29 +331,33 @@ export function InvestigationPage() {
                 </ul>
               </nav>
 
-              <div className="rounded-xl border border-white/10 bg-[#0F1420] p-4 text-xs">
-                <div className="font-mono-archive text-[10px] font-semibold uppercase tracking-widest text-[#9AA5BE]">
+              <div className="ua-scrapbook-card rounded-lg p-4 text-xs">
+                <div className="font-typewriter text-[10px] font-bold uppercase tracking-widest text-[#E68A3C]">
                   Dossier Metadata
                 </div>
                 <dl className="mt-3 space-y-2">
                   <div className="flex justify-between gap-2">
-                    <dt className="text-[#68748F]">Region</dt>
-                    <dd className="text-right text-white">{mystery.region}</dd>
+                    <dt className="text-[#686E82]">Region</dt>
+                    <dd className="text-right text-[#F3EDE0]">{mystery.region}</dd>
                   </div>
                   <div className="flex justify-between gap-2">
-                    <dt className="text-[#68748F]">Sources</dt>
-                    <dd className="font-mono-archive text-right text-[#6C9EFF]">
+                    <dt className="text-[#686E82]">Sources</dt>
+                    <dd className="font-mono-archive text-right text-[#A3E635]">
                       {sources.length} indexed
                     </dd>
                   </div>
                   <div className="flex justify-between gap-2">
-                    <dt className="text-[#68748F]">Theories</dt>
-                    <dd className="font-mono-archive text-right text-[#D4A853]">
+                    <dt className="text-[#686E82]">Theories</dt>
+                    <dd className="font-mono-archive text-right text-[#E68A3C]">
                       {mystery.competingTheories.length} audited
                     </dd>
                   </div>
                 </dl>
               </div>
+
+              <HandwrittenNote tilt={-2}>
+                Reminder: Check Section 08 before jumping to wild conclusions!
+              </HandwrittenNote>
             </div>
           </aside>
 
@@ -354,12 +366,13 @@ export function InvestigationPage() {
             {/* AT-A-GLANCE QUICK VERDICT */}
             <section
               aria-label="At a glance summary"
-              className="rounded-xl border border-[#D4A853]/30 bg-[#0F1420] p-6"
+              className="ua-scrapbook-card relative rounded-lg border-[#A3E635]/35 p-6"
             >
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+              <PushPin color="#A3E635" className="absolute top-3 right-3" />
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-dashed border-[#EFE4CE]/15 pb-4 pr-5">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-5 w-5 text-[#D4A853]" aria-hidden="true" />
-                  <h2 className="font-editorial text-xl font-semibold text-white">
+                  <CheckCircle2 className="h-5 w-5 text-[#A3E635]" aria-hidden="true" />
+                  <h2 className="font-display-weird text-xl font-bold text-[#F3EDE0]">
                     At a Glance — Quick Verdict
                   </h2>
                 </div>

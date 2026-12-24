@@ -8,10 +8,10 @@ interface TheoryComparisonProps {
 }
 
 const ACCEPTANCE_STYLES: Record<CompetingTheory['scientificAcceptance'], string> = {
-  'Strong Scientific Support': 'border-emerald-400/35 bg-emerald-500/10 text-emerald-300',
-  'Plausible / Active Hypothesis': 'border-[#6C9EFF]/40 bg-[#6C9EFF]/10 text-[#6C9EFF]',
-  'Contested / Inconclusive': 'border-[#D4A853]/40 bg-[#D4A853]/10 text-[#D4A853]',
-  'Largely Refuted / Unsupported': 'border-rose-400/35 bg-rose-500/10 text-rose-300',
+  'Strong Scientific Support': 'border-[#A3E635]/45 bg-[#121D14] text-[#BEF264]',
+  'Plausible / Active Hypothesis': 'border-[#E68A3C]/45 bg-[#1F150E] text-[#FDBA74]',
+  'Contested / Inconclusive': 'border-[#EFE4CE]/40 bg-[#1B1726] text-[#EFE4CE]',
+  'Largely Refuted / Unsupported': 'border-[#D9534F]/45 bg-[#231015] text-[#FCA5A5]',
 };
 
 export function TheoryComparison({ theories }: TheoryComparisonProps) {

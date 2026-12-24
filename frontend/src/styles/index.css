@@ -3,39 +3,43 @@
 
 @layer base {
   :root {
-    --bg-primary: #040508;
-    --bg-surface: #0a0b10;
-    --bg-elevated: #11131b;
-    --bg-panel: rgba(10, 11, 16, 0.88);
-    --accent-gold: #c9a66b;
-    --accent-amber: #dfbe7d;
-    --accent-blue: #7b93b8;
-    --accent-red: #a64444;
-    --text-primary: #eceef2;
-    --text-secondary: #8e96a8;
-    --text-muted: #586070;
-    --border-subtle: rgba(255, 255, 255, 0.06);
-    --border-gold: rgba(201, 166, 107, 0.24);
+    --ua-bg: #07070b;
+    --ua-bg-deep: #040407;
+    --ua-surface: #11101a;
+    --ua-surface-elevated: #171524;
+    --ua-purple: #1b132b;
+    --ua-midnight: #0c1428;
+    --ua-lime: #a3e635;
+    --ua-lime-muted: #84cc16;
+    --ua-paper: #efe4ce;
+    --ua-paper-muted: #cbbba0;
+    --ua-orange: #e68a3c;
+    --ua-red: #d9534f;
+    --ua-text: #f3ede0;
+    --ua-text-muted: #9da3b4;
+    --ua-text-dim: #686e82;
+    --ua-border: rgba(239, 228, 206, 0.1);
+    --ua-border-lime: rgba(163, 230, 53, 0.32);
   }
 
   html {
     scroll-behavior: smooth;
-    background-color: #040508;
-    color: #eceef2;
+    background-color: var(--ua-bg);
+    color: var(--ua-text);
     font-family: 'Inter', 'Manrope', system-ui, -apple-system, sans-serif;
   }
 
   body {
     margin: 0;
     min-height: 100vh;
-    background-color: #040508;
-    color: #eceef2;
+    background-color: var(--ua-bg);
+    color: var(--ua-text);
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
   }
 
   h1, .font-editorial {
-    font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    font-family: 'Space Grotesk', 'Cormorant Garamond', Georgia, serif;
   }
 
   h2, h3, h4, .font-ui {
@@ -59,7 +63,7 @@
   }
 
   :focus-visible {
-    outline: 1.5px solid #c9a66b;
+    outline: 2px solid var(--ua-lime);
     outline-offset: 2px;
   }
 
@@ -68,27 +72,33 @@
   }
 }
 
-/* Subtle archival grid & atmospheric vignette utilities */
+/* Scrapbook / Archive Detective Textures */
 .archive-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(201, 166, 107, 0.022) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(201, 166, 107, 0.022) 1px, transparent 1px);
-  background-size: 56px 56px;
+    linear-gradient(to right, rgba(239, 228, 206, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(239, 228, 206, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-.archive-panel {
-  background: linear-gradient(180deg, rgba(14, 15, 22, 0.92) 0%, rgba(7, 8, 12, 0.97) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+.ua-dossier-surface {
+  background: linear-gradient(175deg, rgba(22, 19, 34, 0.96) 0%, rgba(11, 11, 18, 0.98) 100%);
+  border: 1px solid rgba(239, 228, 206, 0.12);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
 }
 
-.archive-panel-glass {
-  background: rgba(8, 9, 14, 0.76);
-  backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+.ua-scrapbook-card {
+  background: linear-gradient(175deg, #161423 0%, #0e0e16 100%);
+  border: 1px solid rgba(239, 228, 206, 0.14);
+  box-shadow: 4px 6px 0px rgba(0, 0, 0, 0.55);
+}
+
+.ua-paper-clip-note {
+  background: linear-gradient(180deg, rgba(44, 37, 27, 0.92) 0%, rgba(30, 25, 19, 0.95) 100%);
+  border: 1px dashed rgba(239, 228, 206, 0.25);
 }
 
 .archive-vignette {
-  background: radial-gradient(circle at 50% 35%, transparent 30%, rgba(2, 3, 5, 0.72) 100%);
+  background: radial-gradient(circle at 50% 35%, transparent 30%, rgba(4, 4, 7, 0.78) 100%);
 }
 
 @keyframes subtle-drift {
@@ -96,21 +106,34 @@
     transform: translate3d(0, 0, 0) rotate(0deg);
   }
   50% {
-    transform: translate3d(0, -10px, 0) rotate(1.2deg);
+    transform: translate3d(0, -10px, 0) rotate(1.5deg);
+  }
+}
+
+@keyframes ghost-bob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0) rotate(2deg);
   }
 }
 
 @keyframes slow-breathe {
   0%, 100% {
-    opacity: 0.55;
+    opacity: 0.6;
   }
   50% {
-    opacity: 0.9;
+    opacity: 0.95;
   }
 }
 
 .animate-subtle-drift {
   animation: subtle-drift 18s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.animate-ghost-bob {
+  animation: ghost-bob 5.5s ease-in-out infinite;
 }
 
 .animate-slow-breathe {
@@ -122,6 +145,7 @@
     scroll-behavior: auto;
   }
   .animate-subtle-drift,
+  .animate-ghost-bob,
   .animate-slow-breathe,
   .animate-pulse,
   .animate-ping {
@@ -131,60 +155,60 @@
 
 /* Custom subtle scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #040508;
+  background: #07070b;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1a1d27;
+  background: #232035;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #2d3242;
+  background: #393354;
 }
 
 /* MapLibre dark museum overrides */
 .maplibregl-popup-content {
-  background: #0a0b10 !important;
-  color: #eceef2 !important;
-  border: 1px solid rgba(201, 166, 107, 0.25) !important;
-  border-radius: 8px !important;
+  background: #11101a !important;
+  color: #f3ede0 !important;
+  border: 1px solid rgba(163, 230, 53, 0.3) !important;
+  border-radius: 6px !important;
   padding: 16px !important;
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.8) !important;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.85) !important;
   max-width: 310px !important;
 }
 
 .maplibregl-popup-tip {
-  border-top-color: #0a0b10 !important;
-  border-bottom-color: #0a0b10 !important;
+  border-top-color: #11101a !important;
+  border-bottom-color: #11101a !important;
 }
 
 .maplibregl-popup-close-button {
-  color: #8e96a8 !important;
+  color: #9da3b4 !important;
   font-size: 18px !important;
   padding: 4px 8px !important;
 }
 
 .maplibregl-ctrl-group {
-  background: #0a0b10 !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
-  border-radius: 8px !important;
+  background: #11101a !important;
+  border: 1px solid rgba(239, 228, 206, 0.14) !important;
+  border-radius: 6px !important;
 }
 
 .maplibregl-ctrl-group button {
-  color: #eceef2 !important;
+  color: #f3ede0 !important;
 }
 
 .maplibregl-ctrl-attrib {
-  background: rgba(4, 5, 8, 0.85) !important;
-  color: #8e96a8 !important;
+  background: rgba(7, 7, 11, 0.88) !important;
+  color: #9da3b4 !important;
 }
 
 .maplibregl-ctrl-attrib a {
-  color: #c9a66b !important;
+  color: #a3e635 !important;
 }

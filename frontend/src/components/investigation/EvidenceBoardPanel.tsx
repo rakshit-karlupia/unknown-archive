@@ -246,9 +246,9 @@ export function EvidenceBoardPanel({
   return (
     <div className="space-y-5">
       {/* Quick Interactive Guide Strip */}
-      <div className="grid gap-2.5 sm:grid-cols-3 rounded-xl border border-white/10 bg-[#0F1420] p-3.5 text-xs">
-        <div className="flex items-center gap-2.5 rounded-lg border border-white/6 bg-[#080B12] px-3 py-2">
-          <span className="font-mono-archive flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#D4A853]/20 text-[10px] font-bold text-[#D4A853]">
+      <div className="ua-dossier-surface grid gap-2.5 sm:grid-cols-3 rounded-lg p-3.5 text-xs">
+        <div className="flex items-center gap-2.5 rounded border border-[#EFE4CE]/10 bg-[#07070B] px-3 py-2">
+          <span className="font-typewriter flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#A3E635]/20 text-[10px] font-bold text-[#A3E635]">
             1
           </span>
           <span className="text-[#CBD5E1]">
@@ -256,21 +256,22 @@ export function EvidenceBoardPanel({
             add notes
           </span>
         </div>
-        <div className="flex items-center gap-2.5 rounded-lg border border-white/6 bg-[#080B12] px-3 py-2">
-          <span className="font-mono-archive flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#6C9EFF]/20 text-[10px] font-bold text-[#6C9EFF]">
+        <div className="flex items-center gap-2.5 rounded border border-[#EFE4CE]/10 bg-[#07070B] px-3 py-2">
+          <span className="font-typewriter flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#E68A3C]/20 text-[10px] font-bold text-[#E68A3C]">
             2
           </span>
           <span className="text-[#CBD5E1]">
-            Click <strong className="text-white">Connect</strong> on two cards to draw a clue link
+            Click <strong className="text-white">Connect</strong> on two cards to string clues
+            together
           </span>
         </div>
-        <div className="flex items-center gap-2.5 rounded-lg border border-white/6 bg-[#080B12] px-3 py-2">
-          <span className="font-mono-archive flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-[10px] font-bold text-emerald-300">
+        <div className="flex items-center gap-2.5 rounded border border-[#EFE4CE]/10 bg-[#07070B] px-3 py-2">
+          <span className="font-typewriter flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#D9534F]/25 text-[10px] font-bold text-[#FCA5A5]">
             3
           </span>
           <span className="text-[#CBD5E1]">
-            Flag clues as <strong className="text-emerald-300">Supporting</strong> or{' '}
-            <strong className="text-rose-300">Contradicting</strong>
+            Stamp clues as <strong className="text-[#A3E635]">Supporting</strong> or{' '}
+            <strong className="text-[#FCA5A5]">Contradicting</strong>
           </span>
         </div>
       </div>

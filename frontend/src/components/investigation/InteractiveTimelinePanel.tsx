@@ -232,14 +232,14 @@ export function InteractiveTimelinePanel({
       {/* Top Timeline Controls */}
       <div className="rounded-xl border border-white/10 bg-[#0F1420] p-4 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex rounded-lg border border-white/12 bg-[#080B12] p-1 text-xs">
+          <div className="inline-flex rounded border border-[#EFE4CE]/15 bg-[#07070B] p-1 text-xs">
             <button
               type="button"
               onClick={() => setMode('chronological')}
-              className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 font-semibold transition-colors ${
+              className={`inline-flex items-center gap-1.5 rounded px-3 py-1.5 font-bold transition-colors ${
                 mode === 'chronological'
-                  ? 'bg-[#D4A853] text-[#080B12]'
-                  : 'text-[#9AA5BE] hover:text-white'
+                  ? 'bg-[#A3E635] text-[#07070B]'
+                  : 'text-[#9DA3B4] hover:text-white'
               }`}
             >
               <Calendar className="h-3.5 w-3.5" />
@@ -248,10 +248,10 @@ export function InteractiveTimelinePanel({
             <button
               type="button"
               onClick={() => setMode('reconstruction')}
-              className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 font-semibold transition-colors ${
+              className={`inline-flex items-center gap-1.5 rounded px-3 py-1.5 font-bold transition-colors ${
                 mode === 'reconstruction'
-                  ? 'bg-[#D4A853] text-[#080B12]'
-                  : 'text-[#9AA5BE] hover:text-white'
+                  ? 'bg-[#A3E635] text-[#07070B]'
+                  : 'text-[#9DA3B4] hover:text-white'
               }`}
             >
               <Shuffle className="h-3.5 w-3.5" />
