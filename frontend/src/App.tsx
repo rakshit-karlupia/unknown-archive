@@ -1,3 +1,4 @@
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
@@ -54,6 +55,7 @@ export function App() {
             <AnimatedRoutes />
           </main>
           <Footer />
+          <SpeedInsights />
         </div>
       </BrowserRouter>
     </MotionConfig>
