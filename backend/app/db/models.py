@@ -7,12 +7,15 @@ from sqlalchemy import (
     Boolean,
     Column,
     Date,
+    DateTime,
     ForeignKey,
     Integer,
     String,
     Text,
+    UniqueConstraint,
     create_engine,
 )
+from sqlalchemy.sql import func
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlalchemy.orm import DeclarativeBase, relationship, sessionmaker
 
@@ -126,6 +129,37 @@ class ResearchSourceORM(Base):
     access_info = Column(String(160), nullable=False)
     summary = Column(Text, nullable=False)
     institution_tag = Column(String(80), nullable=False)
+
+
+class UserORM(Base):
+    __tablename__ = "users"
+
+    id = Column(Integer, primary_key=True)
+    investigator_id = Column(String(40), unique=True, nullable=False, index=True)
+    username = Column(String(80), nullable=False)
+    email = Column(String(255), unique=True, nullable=False, index=True)
+    password_hash = Column(Text, nullable=False)
+    created_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    last_login_at = Column(DateTime(timezone=True), nullable=True)
+
+    progress_entries = relationship(
+        "UserProgressORM", back_populates="user", cascade="all, delete-orphan"
+    )
+
+
+class UserProgressORM(Base):
+    __tablename__ = "user_investigation_progress"
+    __table_args__ = (UniqueConstraint("user_id", "case_slug", name="uq_user_case_slug"),)
+
+    id = Column(Integer, primary_key=True)
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    case_slug = Column(String(120), nullable=False, index=True)
+    progress_data = Column(JSONB, nullable=False, default=dict)
+    updated_at = Column(
+        DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now()
+    )
+
+    user = relationship("UserORM", back_populates="progress_entries")
 
 
 def get_database_url() -> Optional[str]:

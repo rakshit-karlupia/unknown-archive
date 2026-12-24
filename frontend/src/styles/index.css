@@ -46,6 +46,18 @@
     font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
 
+  .font-display-weird {
+    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  }
+
+  .font-typewriter {
+    font-family: 'Special Elite', 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  .font-handwritten {
+    font-family: 'Caveat', cursive, sans-serif;
+  }
+
   :focus-visible {
     outline: 1.5px solid #c9a66b;
     outline-offset: 2px;

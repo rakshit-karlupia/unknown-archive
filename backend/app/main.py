@@ -1,15 +1,25 @@
 from __future__ import annotations
 
 import os
+import re
 from typing import Any, Dict, List, Optional
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import Cookie, FastAPI, HTTPException, Query, Response
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 from app.data_loader import load_archive_data
 from app.services.assistant import answer_research_query
 from app.services.integrations import get_institutional_integrations
+from app.services.user_store import (
+    authenticate_user,
+    create_session_token,
+    get_user_by_investigator_id,
+    get_user_progress,
+    register_user,
+    save_user_progress,
+    verify_session_token,
+)
 
 app = FastAPI(
     title="THE UNKNOWN ARCHIVE API",
@@ -29,6 +39,160 @@ app.add_middleware(
 class AssistantQueryRequest(BaseModel):
     question: str
     mystery_slug: Optional[str] = None
+
+
+class RegisterRequest(BaseModel):
+    username: str
+    email: str
+    password: str
+    accepted_terms: bool = False
+
+
+class LoginRequest(BaseModel):
+    email: str
+    password: str
+    remember_me: bool = False
+
+
+class ForgotPasswordRequest(BaseModel):
+    email: str
+
+
+SESSION_COOKIE_NAME = "ua_session"
+_EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+
+
+def _resolve_session_user(session_cookie: Optional[str]) -> Optional[Dict[str, Any]]:
+    payload = verify_session_token(session_cookie)
+    if not payload:
+        return None
+    inv_id = payload.get("sub")
+    if not inv_id:
+        return None
+    return get_user_by_investigator_id(str(inv_id))
+
+
+@app.post("/api/auth/register")
+def auth_register(payload: RegisterRequest, response: Response) -> Dict[str, Any]:
+    if len(payload.username.strip()) < 3:
+        raise HTTPException(
+            status_code=400,
+            detail="Investigator codename must be at least 3 characters long.",
+        )
+    if not _EMAIL_RE.match(payload.email.strip()):
+        raise HTTPException(status_code=400, detail="Enter a valid investigator email address.")
+    if len(payload.password) < 8:
+        raise HTTPException(
+            status_code=400,
+            detail="Password must be at least 8 characters. This case is getting suspicious.",
+        )
+    if not payload.accepted_terms:
+        raise HTTPException(
+            status_code=400,
+            detail="You must accept the terms before receiving an investigator badge.",
+        )
+
+    try:
+        user = register_user(payload.username, payload.email, payload.password)
+    except ValueError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+    token = create_session_token(user["investigatorId"], user["email"])
+    response.set_cookie(
+        key=SESSION_COOKIE_NAME,
+        value=token,
+        httponly=True,
+        samesite="lax",
+        path="/",
+        max_age=86400 * 7,
+    )
+    return {
+        "message": f"Badge issued ({user['investigatorId']}). Your investigation starts here.",
+        "investigator": user,
+        "investigatorId": user["investigatorId"],
+        "username": user["username"],
+        "email": user["email"],
+    }
+
+
+@app.post("/api/auth/login")
+def auth_login(payload: LoginRequest, response: Response) -> Dict[str, Any]:
+    user = authenticate_user(payload.email, payload.password)
+    if user is None:
+        raise HTTPException(
+            status_code=401,
+            detail="Wrong password or unknown email. Even the ghost knows that.",
+        )
+
+    ttl = 86400 * 30 if payload.remember_me else 86400 * 2
+    token = create_session_token(user["investigatorId"], user["email"], ttl_seconds=ttl)
+    response.set_cookie(
+        key=SESSION_COOKIE_NAME,
+        value=token,
+        httponly=True,
+        samesite="lax",
+        path="/",
+        max_age=ttl if payload.remember_me else None,
+    )
+    return {
+        "message": "Access granted. Try not to disappear.",
+        "investigator": user,
+        "investigatorId": user["investigatorId"],
+        "username": user["username"],
+        "email": user["email"],
+    }
+
+
+@app.get("/api/auth/session")
+def auth_session(
+    ua_session: Optional[str] = Cookie(default=None),
+) -> Dict[str, Any]:
+    user = _resolve_session_user(ua_session)
+    if user is None:
+        return {"authenticated": False, "investigator": None}
+    return {"authenticated": True, "investigator": user}
+
+
+@app.post("/api/auth/logout")
+def auth_logout(response: Response) -> Dict[str, Any]:
+    response.delete_cookie(key=SESSION_COOKIE_NAME, path="/")
+    return {"message": "Signed out of the archive."}
+
+
+@app.post("/api/auth/forgot-password")
+def auth_forgot_password(payload: ForgotPasswordRequest) -> Dict[str, Any]:
+    if not _EMAIL_RE.match(payload.email.strip()):
+        raise HTTPException(status_code=400, detail="Enter a valid email address.")
+    return {
+        "message": "Recovery note logged in the basement ledger. If that email is registered, contact your administrator or re-register with a new codename.",
+    }
+
+
+@app.get("/api/auth/progress/{case_slug}")
+def auth_get_progress(
+    case_slug: str,
+    ua_session: Optional[str] = Cookie(default=None),
+) -> Dict[str, Any]:
+    user = _resolve_session_user(ua_session)
+    if user is None:
+        raise HTTPException(status_code=401, detail="Authentication required for saved archive progress.")
+    progress = get_user_progress(user["investigatorId"], case_slug)
+    return {"caseSlug": case_slug, "progress": progress}
+
+
+@app.put("/api/auth/progress/{case_slug}")
+def auth_put_progress(
+    case_slug: str,
+    payload: Dict[str, Any],
+    ua_session: Optional[str] = Cookie(default=None),
+) -> Dict[str, Any]:
+    user = _resolve_session_user(ua_session)
+    if user is None:
+        raise HTTPException(status_code=401, detail="Authentication required to save progress.")
+    saved = save_user_progress(user["investigatorId"], case_slug, payload)
+    if not saved:
+        raise HTTPException(status_code=404, detail="Investigator profile not found.")
+    return {"saved": True, "caseSlug": case_slug}
 
 
 @app.get("/api/health")

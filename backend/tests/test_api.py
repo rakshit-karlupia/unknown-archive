@@ -72,3 +72,54 @@ def test_sources_and_assistant():
     assert miss_res.status_code == 200
     assert miss_res.json()["citations"] == []
     assert miss_res.json()["missingEvidenceNotice"]
+
+
+def test_auth_users_json_and_progress(tmp_path, monkeypatch):
+    import json
+    from app.services import user_store
+
+    temp_users = tmp_path / "users.json"
+    temp_users.write_text('{"users": []}', encoding="utf-8")
+    monkeypatch.setattr(user_store, "USERS_JSON_PATH", str(temp_users))
+
+    reg = client.post(
+        "/api/auth/register",
+        json={
+            "username": "Agent_Test",
+            "email": "agent.test@example.com",
+            "password": "ArchiveSecret99!",
+            "accepted_terms": True,
+        },
+    )
+    assert reg.status_code == 200
+    reg_body = reg.json()
+    assert reg_body["investigatorId"].startswith("UA-INV-")
+
+    saved_file = json.loads(temp_users.read_text(encoding="utf-8"))
+    assert len(saved_file["users"]) == 1
+    assert saved_file["users"][0]["email"] == "agent.test@example.com"
+    assert saved_file["users"][0]["passwordHash"].startswith("pbkdf2_sha256$")
+    assert "ArchiveSecret99!" not in temp_users.read_text(encoding="utf-8")
+
+    put_prog = client.put(
+        "/api/auth/progress/wow-signal",
+        json={"difficulty": "expert", "examinedEvidenceIds": ["ev-0"]},
+    )
+    assert put_prog.status_code == 200
+    assert put_prog.json()["saved"] is True
+
+    get_prog = client.get("/api/auth/progress/wow-signal")
+    assert get_prog.status_code == 200
+    assert get_prog.json()["progress"]["difficulty"] == "expert"
+
+    client.post("/api/auth/logout")
+    sess = client.get("/api/auth/session")
+    assert sess.status_code == 200
+    assert sess.json()["authenticated"] is False
+
+    login = client.post(
+        "/api/auth/login",
+        json={"email": "agent.test@example.com", "password": "ArchiveSecret99!", "remember_me": True},
+    )
+    assert login.status_code == 200
+    assert login.json()["investigatorId"] == reg_body["investigatorId"]

@@ -1,4 +1,4 @@
-﻿# Node
+# Node
 node_modules/
 frontend/dist/
 npm-debug.log*
@@ -13,6 +13,7 @@ venv/
 .env
 .env.*
 !.env.example
+backend/app/data/.auth_key
 
 # Editors
 .vscode/

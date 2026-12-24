@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { fetchUserProgress, saveUserProgress } from '../api/auth';
+import { useAuth } from '../contexts/AuthContext';
 import type { MysteryInvestigation, ResearchSource } from '../types/archive';
 import type {
   BoardNodePosition,
@@ -35,9 +37,17 @@ function createDefaultState(): CaseProgressState {
   };
 }
 
-function loadCaseState(slug: string): CaseProgressState {
+function storageKeyFor(slug: string, investigatorId?: string): string {
+  return investigatorId
+    ? `${STORAGE_PREFIX}${investigatorId}:${slug}`
+    : `${STORAGE_PREFIX}guest:${slug}`;
+}
+
+function loadCaseState(slug: string, investigatorId?: string): CaseProgressState {
   try {
-    const raw = window.localStorage.getItem(`${STORAGE_PREFIX}${slug}`);
+    const raw =
+      window.localStorage.getItem(storageKeyFor(slug, investigatorId)) ??
+      (!investigatorId ? window.localStorage.getItem(`${STORAGE_PREFIX}${slug}`) : null);
     if (!raw) return createDefaultState();
     const parsed = JSON.parse(raw) as Partial<CaseProgressState>;
     return {
@@ -49,9 +59,9 @@ function loadCaseState(slug: string): CaseProgressState {
   }
 }
 
-function saveCaseState(slug: string, state: CaseProgressState): void {
+function saveCaseState(slug: string, state: CaseProgressState, investigatorId?: string): void {
   try {
-    window.localStorage.setItem(`${STORAGE_PREFIX}${slug}`, JSON.stringify(state));
+    window.localStorage.setItem(storageKeyFor(slug, investigatorId), JSON.stringify(state));
   } catch {
     // Ignore quota or storage restriction errors silently.
   }
@@ -176,21 +186,39 @@ export function useInvestigationState(
   mystery: MysteryInvestigation,
   sources: ResearchSource[]
 ) {
-  const [state, setState] = useState<CaseProgressState>(() => loadCaseState(mystery.slug));
+  const { investigator } = useAuth();
+  const investigatorId = investigator?.investigatorId;
+  const [state, setState] = useState<CaseProgressState>(() =>
+    loadCaseState(mystery.slug, investigatorId)
+  );
 
   useEffect(() => {
-    setState(loadCaseState(mystery.slug));
-  }, [mystery.slug]);
+    setState(loadCaseState(mystery.slug, investigatorId));
+    if (!investigatorId) return;
+    let active = true;
+    void fetchUserProgress<Partial<CaseProgressState>>(mystery.slug).then((remote) => {
+      if (!active || !remote) return;
+      const merged: CaseProgressState = { ...createDefaultState(), ...remote };
+      setState(merged);
+      saveCaseState(mystery.slug, merged, investigatorId);
+    });
+    return () => {
+      active = false;
+    };
+  }, [mystery.slug, investigatorId]);
 
   const updateState = useCallback(
     (updater: (prev: CaseProgressState) => CaseProgressState) => {
       setState((prev) => {
         const next = updater(prev);
-        saveCaseState(mystery.slug, next);
+        saveCaseState(mystery.slug, next, investigatorId);
+        if (investigatorId) {
+          void saveUserProgress(mystery.slug, next);
+        }
         return next;
       });
     },
-    [mystery.slug]
+    [mystery.slug, investigatorId]
   );
 
   const evidenceCards = useMemo(
@@ -405,9 +433,12 @@ export function useInvestigationState(
 
   const resetCaseProgress = useCallback(() => {
     const fresh = createDefaultState();
-    saveCaseState(mystery.slug, fresh);
+    saveCaseState(mystery.slug, fresh, investigatorId);
+    if (investigatorId) {
+      void saveUserProgress(mystery.slug, fresh);
+    }
     setState(fresh);
-  }, [mystery.slug]);
+  }, [mystery.slug, investigatorId]);
 
   // Transparent scoring system (rewards methodology & evidence use, never blind guessing)
   const scoreSummary: InvestigationScoreSummary = useMemo(() => {

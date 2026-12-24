@@ -139,3 +139,25 @@ CREATE TABLE IF NOT EXISTS recent_discoveries (
     related_mystery_slug VARCHAR(120) REFERENCES mysteries(slug) ON DELETE SET NULL,
     source_url TEXT NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS users (
+    id SERIAL PRIMARY KEY,
+    investigator_id VARCHAR(40) UNIQUE NOT NULL,
+    username VARCHAR(80) NOT NULL,
+    email VARCHAR(255) UNIQUE NOT NULL,
+    password_hash TEXT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    last_login_at TIMESTAMPTZ
+);
+
+CREATE TABLE IF NOT EXISTS user_investigation_progress (
+    id SERIAL PRIMARY KEY,
+    user_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    case_slug VARCHAR(120) NOT NULL,
+    progress_data JSONB NOT NULL DEFAULT '{}'::jsonb,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    UNIQUE (user_id, case_slug)
+);
+
+CREATE INDEX IF NOT EXISTS idx_user_progress_user_case
+    ON user_investigation_progress (user_id, case_slug);
