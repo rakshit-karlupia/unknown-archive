@@ -1,3 +1,4 @@
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
   BookMarked,
@@ -153,20 +154,20 @@ export function InvestigationRoomPage() {
   const totalDocumentsCount = evidenceCards.filter((c) => c.kind === 'document').length;
 
   return (
-    <div className="min-h-screen bg-[#080B12] pb-20">
+    <div className="min-h-screen bg-[#040508] pb-20">
       {/* Top Room Header */}
-      <section className="border-b border-white/10 bg-[#0B0F1A]">
+      <section className="border-b border-white/[0.06] bg-[#07080D]">
         <div className="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-start justify-between gap-6">
             <div>
-              <div className="font-mono-archive inline-flex items-center gap-2 rounded border border-[#D4A853]/35 bg-[#0F1420] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-widest text-[#D4A853]">
+              <div className="font-mono-archive inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C9A66B]">
                 <FolderKanban className="h-3.5 w-3.5" aria-hidden="true" />
-                Unknown Archive 2.0 // Interactive Detective Workstation
+                Archive Desk // Interactive Inquiry
               </div>
-              <h1 className="mt-3 font-editorial text-3xl font-semibold text-white sm:text-4xl">
+              <h1 className="mt-2.5 font-editorial text-3xl font-semibold tracking-tight text-[#ECEEF2] sm:text-4xl">
                 Investigation Room
               </h1>
-              <p className="mt-1.5 max-w-2xl text-sm text-[#9AA5BE]">
+              <p className="mt-1.5 max-w-2xl text-sm text-[#8E96A8]">
                 Examine primary records, map clue connections, reconstruct historical timelines, and
                 submit evidence-grounded conclusions.
               </p>
@@ -177,7 +178,7 @@ export function InvestigationRoomPage() {
               <div className="w-full sm:w-72">
                 <label
                   htmlFor="room-case-select"
-                  className="font-mono-archive block text-[10px] font-semibold uppercase tracking-wider text-[#9AA5BE] mb-1.5"
+                  className="font-mono-archive block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8E96A8] mb-1.5"
                 >
                   Active Case File
                 </label>
@@ -185,7 +186,7 @@ export function InvestigationRoomPage() {
                   id="room-case-select"
                   value={mystery.slug}
                   onChange={(e) => handleSelectCase(e.target.value)}
-                  className="w-full rounded-lg border border-white/15 bg-[#080B12] px-3 py-2.5 text-sm text-white focus:border-[#D4A853] focus:outline-none"
+                  className="w-full rounded-md border border-white/[0.08] bg-[#040508] px-3 py-2 text-sm text-[#ECEEF2] focus:border-[#C9A66B]/60 focus:outline-none transition-colors duration-300"
                 >
                   {MYSTERIES.map((m) => (
                     <option key={m.slug} value={m.slug}>
@@ -198,9 +199,9 @@ export function InvestigationRoomPage() {
               <button
                 type="button"
                 onClick={() => setHintsOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#D4A853]/40 bg-[#D4A853]/10 px-3.5 py-2.5 text-xs font-semibold text-[#D4A853] hover:bg-[#D4A853]/20"
+                className="inline-flex items-center gap-1.5 rounded-md border border-[#C9A66B]/30 bg-[#0A0B10] px-3.5 py-2 text-xs font-medium text-[#DFBE7D] hover:border-[#C9A66B]/60 transition-all duration-300"
               >
-                <Lightbulb className="h-4 w-4" />
+                <Lightbulb className="h-3.5 w-3.5" />
                 Hints ({state.revealedHintLevel})
               </button>
 
@@ -208,38 +209,38 @@ export function InvestigationRoomPage() {
                 type="button"
                 onClick={resetCaseProgress}
                 title="Reset local progress for this case"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/12 bg-[#0F1420] px-3 py-2.5 text-xs text-[#9AA5BE] hover:border-rose-400/40 hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded-md border border-white/[0.08] bg-[#0A0B10] px-3 py-2 text-xs text-[#8E96A8] hover:border-[#A64444]/50 hover:text-[#ECEEF2] transition-all duration-300"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
-                Reset Case
+                Reset
               </button>
             </div>
           </div>
 
           {/* Active Case Summary Strip */}
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-white/10 bg-[#0F1420] p-4">
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-y border-white/[0.06] bg-[#0A0B10]/60 px-4 py-3.5">
             <div className="flex items-center gap-4 min-w-0">
               <img
                 src={mystery.heroImage}
                 alt={mystery.imageAlt}
-                className="h-14 w-20 shrink-0 rounded-lg border border-white/10 object-cover"
+                className="h-14 w-20 shrink-0 rounded-md border border-white/10 object-cover brightness-90"
               />
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono-archive text-[10px] font-semibold uppercase tracking-wider text-[#6C9EFF]">
+                  <span className="font-mono-archive text-[10px] font-semibold uppercase tracking-wider text-[#7B93B8]">
                     {category ? `${category.number}. ${category.name}` : mystery.category}
                   </span>
                   <EvidenceBadge status={mystery.evidenceStatus} />
-                  <span className="font-mono-archive rounded border border-white/10 bg-[#080B12] px-2 py-0.5 text-[10px] uppercase text-[#D4A853]">
+                  <span className="font-mono-archive rounded border border-white/[0.08] bg-[#040508] px-2 py-0.5 text-[10px] uppercase text-[#C9A66B]">
                     {state.difficulty}
                   </span>
                 </div>
-                <h2 className="mt-1 truncate font-editorial text-xl font-semibold text-white">
+                <h2 className="mt-1 truncate font-editorial text-xl font-semibold text-[#ECEEF2]">
                   {mystery.title}
                 </h2>
-                <div className="font-mono-archive flex flex-wrap items-center gap-3 text-[11px] text-[#9AA5BE]">
+                <div className="font-mono-archive flex flex-wrap items-center gap-3 text-[11px] text-[#8E96A8]">
                   <span className="inline-flex items-center gap-1">
-                    <MapPin className="h-3 w-3 text-[#D4A853]" />
+                    <MapPin className="h-3 w-3 text-[#C9A66B]" />
                     {mystery.locationName}
                   </span>
                   <span>· {evidenceCards.length} Exhibits</span>
@@ -251,7 +252,7 @@ export function InvestigationRoomPage() {
 
             <Link
               to={`/investigation/${mystery.slug}`}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#080B12] px-4 py-2 text-xs font-semibold text-[#CBD5E1] hover:border-[#D4A853]/50 hover:text-white"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#C9A66B] hover:text-[#DFBE7D] transition-colors duration-300"
             >
               Read Full Dossier
               <ArrowRight className="h-3.5 w-3.5" />
@@ -261,7 +262,7 @@ export function InvestigationRoomPage() {
           {/* 6-Section Room Navigation */}
           <nav
             aria-label="Investigation Room Sections"
-            className="mt-5 flex flex-wrap gap-2"
+            className="mt-5 flex flex-wrap gap-1 border-b border-white/[0.06]"
             role="tablist"
           >
             {ROOM_SECTIONS.map((sec) => {
@@ -274,15 +275,22 @@ export function InvestigationRoomPage() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => navigateSection(sec.id)}
-                  className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
+                  className={`relative inline-flex items-center gap-2 px-3.5 py-2.5 text-xs font-medium transition-colors duration-300 ${
                     active
-                      ? 'border-[#D4A853] bg-[#D4A853]/15 text-[#D4A853]'
-                      : 'border-white/10 bg-[#0F1420] text-[#9AA5BE] hover:border-white/25 hover:text-white'
+                      ? 'text-[#DFBE7D]'
+                      : 'text-[#8E96A8] hover:text-[#ECEEF2]'
                   }`}
                 >
-                  <span className="font-mono-archive text-[10px] opacity-75">{sec.number}</span>
+                  <span className="font-mono-archive text-[10px] opacity-60">{sec.number}</span>
                   <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                   {sec.label}
+                  {active && (
+                    <motion.span
+                      layoutId="room-active-tab"
+                      transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+                      className="absolute inset-x-2 bottom-0 h-[1.5px] bg-[#C9A66B]"
+                    />
+                  )}
                 </button>
               );
             })}
@@ -305,129 +313,139 @@ export function InvestigationRoomPage() {
 
       {/* Active Workspace Section */}
       <div className="mx-auto mt-8 max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
-        {activeSection === 'briefing' && (
-          <CaseBriefingPanel
-            mystery={mystery}
-            category={category}
-            evidenceCount={evidenceCards.length}
-            sourceCount={sources.length}
-            difficulty={state.difficulty}
-            onChangeDifficulty={setDifficulty}
-            onStartInvestigation={navigateSection}
-            verdictSubmitted={Boolean(state.verdict)}
-          />
-        )}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={`${mystery.slug}-${activeSection}`}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {activeSection === 'briefing' && (
+              <CaseBriefingPanel
+                mystery={mystery}
+                category={category}
+                evidenceCount={evidenceCards.length}
+                sourceCount={sources.length}
+                difficulty={state.difficulty}
+                onChangeDifficulty={setDifficulty}
+                onStartInvestigation={navigateSection}
+                verdictSubmitted={Boolean(state.verdict)}
+              />
+            )}
 
-        {activeSection === 'board' && (
-          <EvidenceBoardPanel
-            caseSlug={mystery.slug}
-            evidenceCards={evidenceCards}
-            timeline={mystery.timeline}
-            state={state}
-            highlightedCardId={highlightedCardId}
-            onClearHighlight={() => setHighlightedCardId(null)}
-            onExamineCard={(cardId, isDoc) => {
-              const already = state.examinedEvidenceIds.includes(cardId);
-              markEvidenceExamined(cardId, isDoc);
-              if (!already) {
-                showToast(isDoc ? 'Source document opened (+15 pts)' : 'Evidence examined (+10 pts)');
-              }
-            }}
-            onTogglePin={(cardId) => {
-              togglePin(cardId);
-              showToast(
-                state.pinnedIds.includes(cardId) ? 'Clue unpinned' : 'Clue pinned to top priority'
-              );
-            }}
-            onSetStance={(cardId, stance) => {
-              setClueStance(cardId, stance);
-              showToast(`Clue marked as ${stance}`);
-            }}
-            onSetNote={setClueNote}
-            onSetNodePosition={setNodePosition}
-            onAddConnection={(fromId, toId, relation) => {
-              addConnection(fromId, toId, relation);
-              showToast(`Clue connection mapped (${relation})`);
-            }}
-            onRemoveConnection={removeConnection}
-            onJumpToTimelineEvent={handleJumpToTimelineEvent}
-            onAddToNotebook={(entry) => {
-              addNotebookEntry(entry);
-              showToast('Logged to Personal Notebook');
-            }}
-          />
-        )}
+            {activeSection === 'board' && (
+              <EvidenceBoardPanel
+                caseSlug={mystery.slug}
+                evidenceCards={evidenceCards}
+                timeline={mystery.timeline}
+                state={state}
+                highlightedCardId={highlightedCardId}
+                onClearHighlight={() => setHighlightedCardId(null)}
+                onExamineCard={(cardId, isDoc) => {
+                  const already = state.examinedEvidenceIds.includes(cardId);
+                  markEvidenceExamined(cardId, isDoc);
+                  if (!already) {
+                    showToast(isDoc ? 'Source document opened (+15 pts)' : 'Evidence examined (+10 pts)');
+                  }
+                }}
+                onTogglePin={(cardId) => {
+                  togglePin(cardId);
+                  showToast(
+                    state.pinnedIds.includes(cardId) ? 'Clue unpinned' : 'Clue pinned to top priority'
+                  );
+                }}
+                onSetStance={(cardId, stance) => {
+                  setClueStance(cardId, stance);
+                  showToast(`Clue marked as ${stance}`);
+                }}
+                onSetNote={setClueNote}
+                onSetNodePosition={setNodePosition}
+                onAddConnection={(fromId, toId, relation) => {
+                  addConnection(fromId, toId, relation);
+                  showToast(`Clue connection mapped (${relation})`);
+                }}
+                onRemoveConnection={removeConnection}
+                onJumpToTimelineEvent={handleJumpToTimelineEvent}
+                onAddToNotebook={(entry) => {
+                  addNotebookEntry(entry);
+                  showToast('Logged to Personal Notebook');
+                }}
+              />
+            )}
 
-        {activeSection === 'timeline' && (
-          <InteractiveTimelinePanel
-            mystery={mystery}
-            sources={sources}
-            evidenceCards={evidenceCards}
-            reviewedTimelineIds={state.reviewedTimelineIds}
-            highlightedEventId={highlightedEventId}
-            onClearHighlight={() => setHighlightedEventId(null)}
-            reconstructionAttempt={state.reconstructionAttempt}
-            onMarkTimelineReviewed={markTimelineReviewed}
-            onRecordReconstruction={(attempt) => {
-              recordReconstructionAttempt(attempt);
-              showToast(
-                `Timeline checked: ${attempt.correctCount}/${attempt.totalCount} accurate`
-              );
-            }}
-            onJumpToEvidence={handleJumpToEvidence}
-          />
-        )}
+            {activeSection === 'timeline' && (
+              <InteractiveTimelinePanel
+                mystery={mystery}
+                sources={sources}
+                evidenceCards={evidenceCards}
+                reviewedTimelineIds={state.reviewedTimelineIds}
+                highlightedEventId={highlightedEventId}
+                onClearHighlight={() => setHighlightedEventId(null)}
+                reconstructionAttempt={state.reconstructionAttempt}
+                onMarkTimelineReviewed={markTimelineReviewed}
+                onRecordReconstruction={(attempt) => {
+                  recordReconstructionAttempt(attempt);
+                  showToast(
+                    `Timeline checked: ${attempt.correctCount}/${attempt.totalCount} accurate`
+                  );
+                }}
+                onJumpToEvidence={handleJumpToEvidence}
+              />
+            )}
 
-        {activeSection === 'theories' && (
-          <TheoryLabPanel
-            caseTitle={mystery.title}
-            documentedTheories={mystery.competingTheories}
-            userTheories={state.userTheories}
-            evaluatedTheoryIds={state.evaluatedTheoryIds}
-            evidenceCards={evidenceCards}
-            timeline={mystery.timeline}
-            onSaveUserTheory={(t) => {
-              saveUserTheory(t);
-              showToast('Working theory saved to Theory Lab');
-            }}
-            onDeleteUserTheory={deleteUserTheory}
-            onMarkTheoryEvaluated={(id) => {
-              markTheoryEvaluated(id);
-              showToast('Theory marked as evaluated');
-            }}
-            onJumpToEvidence={handleJumpToEvidence}
-            onJumpToTimeline={handleJumpToTimelineEvent}
-          />
-        )}
+            {activeSection === 'theories' && (
+              <TheoryLabPanel
+                caseTitle={mystery.title}
+                documentedTheories={mystery.competingTheories}
+                userTheories={state.userTheories}
+                evaluatedTheoryIds={state.evaluatedTheoryIds}
+                evidenceCards={evidenceCards}
+                timeline={mystery.timeline}
+                onSaveUserTheory={(t) => {
+                  saveUserTheory(t);
+                  showToast('Working theory saved to Theory Lab');
+                }}
+                onDeleteUserTheory={deleteUserTheory}
+                onMarkTheoryEvaluated={(id) => {
+                  markTheoryEvaluated(id);
+                  showToast('Theory marked as evaluated');
+                }}
+                onJumpToEvidence={handleJumpToEvidence}
+                onJumpToTimeline={handleJumpToTimelineEvent}
+              />
+            )}
 
-        {activeSection === 'notebook' && (
-          <PersonalNotebookPanel
-            caseTitle={mystery.title}
-            entries={state.notebookEntries}
-            evidenceCards={evidenceCards}
-            timeline={mystery.timeline}
-            onAddEntry={(entry) => {
-              addNotebookEntry(entry);
-              showToast('Notebook entry saved');
-            }}
-            onDeleteEntry={deleteNotebookEntry}
-            onJumpToEvidence={handleJumpToEvidence}
-            onJumpToTimeline={handleJumpToTimelineEvent}
-          />
-        )}
+            {activeSection === 'notebook' && (
+              <PersonalNotebookPanel
+                caseTitle={mystery.title}
+                entries={state.notebookEntries}
+                evidenceCards={evidenceCards}
+                timeline={mystery.timeline}
+                onAddEntry={(entry) => {
+                  addNotebookEntry(entry);
+                  showToast('Notebook entry saved');
+                }}
+                onDeleteEntry={deleteNotebookEntry}
+                onJumpToEvidence={handleJumpToEvidence}
+                onJumpToTimeline={handleJumpToTimelineEvent}
+              />
+            )}
 
-        {activeSection === 'verdict' && (
-          <FinalVerdictPanel
-            mystery={mystery}
-            evidenceCards={evidenceCards}
-            existingVerdict={state.verdict}
-            scoreSummary={scoreSummary}
-            onSubmitVerdict={(verdict) => {
-              submitFinalVerdict(verdict);
-              showToast('Final Verdict submitted — Archive findings unsealed');
-            }}
-          />
-        )}
+            {activeSection === 'verdict' && (
+              <FinalVerdictPanel
+                mystery={mystery}
+                evidenceCards={evidenceCards}
+                existingVerdict={state.verdict}
+                scoreSummary={scoreSummary}
+                onSubmitVerdict={(verdict) => {
+                  submitFinalVerdict(verdict);
+                  showToast('Final Verdict submitted — Archive findings unsealed');
+                }}
+              />
+            )}
+          </motion.div>
+        </AnimatePresence>
 
         {/* Section-to-Section Flow Footer */}
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#0F1420] px-5 py-4">
@@ -507,15 +525,21 @@ export function InvestigationRoomPage() {
         onJumpToSection={navigateSection}
       />
 
-      {toast && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="fixed bottom-6 right-6 z-50 rounded-xl border border-[#D4A853]/50 bg-[#0F1420]/95 px-4 py-3 text-xs font-semibold text-[#D4A853] shadow-2xl backdrop-blur-xs"
-        >
-          {toast}
-        </div>
-      )}
+      <AnimatePresence>
+        {toast && (
+          <motion.div
+            initial={{ opacity: 0, y: 12, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 8, scale: 0.97 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            role="status"
+            aria-live="polite"
+            className="fixed bottom-6 right-6 z-50 rounded-md border border-[#C9A66B]/40 bg-[#0A0B10]/95 px-4 py-2.5 text-xs font-medium text-[#DFBE7D] shadow-2xl backdrop-blur-md"
+          >
+            {toast}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

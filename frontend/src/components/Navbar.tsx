@@ -39,21 +39,21 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
   }, [onOpenSearch]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#080B12]/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#040508]/85 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           to="/"
-          className="flex items-center gap-3 text-white hover:opacity-90 transition-opacity"
+          className="flex items-center gap-3 text-[#ECEEF2] hover:opacity-90 transition-opacity duration-300"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#D4A853]/35 bg-[#0F1420]">
-            <Compass className="h-5 w-5 text-[#D4A853]" aria-hidden="true" />
+          <span className="flex h-8 w-8 items-center justify-center rounded-md border border-[#C9A66B]/30 bg-[#0A0B10]">
+            <Compass className="h-4 w-4 text-[#C9A66B]" aria-hidden="true" />
           </span>
           <div className="leading-tight">
-            <span className="block font-ui text-sm font-bold tracking-[0.18em] text-white">
+            <span className="block font-ui text-sm font-semibold tracking-[0.2em] text-[#ECEEF2]">
               THE UNKNOWN ARCHIVE
             </span>
-            <span className="font-mono-archive hidden sm:flex items-center gap-1.5 text-[10px] tracking-[0.14em] uppercase text-[#9AA5BE]">
-              <Shield className="h-2.5 w-2.5 text-[#D4A853]" aria-hidden="true" />
+            <span className="font-mono-archive hidden sm:flex items-center gap-1.5 text-[9px] tracking-[0.18em] uppercase text-[#8E96A8]">
+              <Shield className="h-2.5 w-2.5 text-[#C9A66B]" aria-hidden="true" />
               Declassified Inquiry Index
             </span>
           </div>
@@ -66,14 +66,21 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
               to={link.to}
               end={link.to === '/'}
               className={({ isActive }) =>
-                `rounded-lg px-3 py-2 text-xs font-medium tracking-wide transition-colors ${
+                `relative px-3 py-2 text-xs font-medium tracking-wide transition-colors duration-300 ${
                   isActive
-                    ? 'border border-[#D4A853]/30 bg-[#121826] text-[#D4A853]'
-                    : 'text-[#B8C2D8] hover:bg-white/[0.04] hover:text-white'
+                    ? 'text-[#DFBE7D]'
+                    : 'text-[#8E96A8] hover:text-[#ECEEF2]'
                 }`
               }
             >
-              {link.label}
+              {({ isActive }) => (
+                <>
+                  <span>{link.label}</span>
+                  {isActive && (
+                    <span className="absolute inset-x-3 bottom-0.5 h-[1px] bg-[#C9A66B]/80" />
+                  )}
+                </>
+              )}
             </NavLink>
           ))}
         </nav>
@@ -83,11 +90,11 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
             type="button"
             onClick={onOpenSearch}
             aria-label="Search mysteries and research library"
-            className="inline-flex items-center gap-2 rounded-lg border border-white/12 bg-[#0F1420] px-3 py-2 text-sm text-[#D8E0F4] transition-colors hover:border-[#D4A853]/50 hover:text-white"
+            className="inline-flex items-center gap-2 rounded-md border border-white/[0.08] bg-[#0A0B10] px-3 py-1.5 text-sm text-[#CFD5E0] transition-all duration-300 hover:border-[#C9A66B]/40 hover:text-white"
           >
-            <Search className="h-4 w-4 text-[#D4A853]" aria-hidden="true" />
-            <span className="hidden sm:inline text-xs text-[#9AA5BE]">Search Archive</span>
-            <kbd className="font-mono-archive hidden md:inline-block rounded border border-white/15 bg-[#080B12] px-1.5 py-0.5 text-[10px] text-[#9AA5BE]">
+            <Search className="h-3.5 w-3.5 text-[#C9A66B]" aria-hidden="true" />
+            <span className="hidden sm:inline text-xs text-[#8E96A8]">Search</span>
+            <kbd className="font-mono-archive hidden md:inline-block rounded border border-white/10 bg-[#040508] px-1.5 py-0.5 text-[10px] text-[#586070]">
               Ctrl K
             </kbd>
           </button>
@@ -97,7 +104,7 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex lg:hidden items-center justify-center rounded-lg border border-white/12 bg-[#0F1420] p-2 text-white hover:border-[#D4A853]/50"
+            className="inline-flex lg:hidden items-center justify-center rounded-md border border-white/[0.08] bg-[#0A0B10] p-2 text-white hover:border-[#C9A66B]/40 transition-colors duration-300"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -106,7 +113,7 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
 
       {mobileOpen && (
         <nav
-          className="lg:hidden border-t border-white/10 bg-[#0B0F1A] px-4 py-4 space-y-1"
+          className="lg:hidden border-t border-white/[0.06] bg-[#07080C] px-4 py-4 space-y-1"
           aria-label="Mobile navigation"
         >
           {NAV_LINKS.map((link) => (
@@ -115,9 +122,9 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
               to={link.to}
               end={link.to === '/'}
               className={({ isActive }) =>
-                `block rounded-lg px-4 py-2.5 text-sm font-medium transition-colors ${
+                `block rounded-md px-4 py-2.5 text-sm font-medium transition-colors duration-300 ${
                   isActive
-                    ? 'border border-[#D4A853]/30 bg-[#141B2B] text-[#D4A853]'
+                    ? 'border-l-2 border-[#C9A66B] bg-[#0F1118] text-[#DFBE7D]'
                     : 'text-[#CBD5E1] hover:bg-white/5 hover:text-white'
                 }`
               }

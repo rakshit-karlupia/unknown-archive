@@ -103,42 +103,42 @@ export function HomePage() {
   }, [mysteries]);
 
   return (
-    <div className="bg-[#080B12]">
+    <div className="bg-[#040508]">
       {/* HERO SECTION */}
-      <section className="relative isolate overflow-hidden border-b border-white/10">
+      <section className="relative isolate overflow-hidden border-b border-white/[0.06]">
         <ArchiveBackground />
         <div className="absolute inset-0 -z-20">
           <img
             src="/images/hero-archive.svg"
             alt="Archival composite of polar ice shelves, abyssal ocean trenches, and deep space telemetry."
-            className="h-full w-full object-cover object-center opacity-35"
+            className="h-full w-full object-cover object-center opacity-25 grayscale-[25%]"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#080B12]/70 via-[#080B12]/80 to-[#080B12]" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#080B12] via-[#080B12]/75 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#040508]/75 via-[#040508]/85 to-[#040508]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#040508] via-[#040508]/80 to-transparent" />
         </div>
 
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-22 lg:px-8 lg:py-26">
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="max-w-3xl"
           >
-            <div className="inline-flex items-center gap-2 rounded-md border border-[#D4A853]/35 bg-[#0F1420]/90 px-3 py-1.5 text-[11px] font-medium tracking-[0.16em] uppercase text-[#D4A853] backdrop-blur-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#E05252]" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.22em] uppercase text-[#C9A66B]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#A64444]" aria-hidden="true" />
               <span className="font-mono-archive">DECLASSIFIED RESEARCH ARCHIVE // ACTIVE</span>
             </div>
 
             <motion.h1
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.08 }}
-              className="mt-5 font-editorial text-4xl font-semibold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-6xl"
+              transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-5 font-editorial text-4xl font-semibold leading-[1.05] tracking-tight text-[#ECEEF2] sm:text-5xl lg:text-6xl"
             >
               THE WORLD IS FULL OF QUESTIONS WE HAVEN&apos;T ANSWERED.
             </motion.h1>
 
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#CBD5E1] sm:text-lg">
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#8E96A8] sm:text-lg">
               Examine {mysteries.length} structured case files across classified operations, time
               anomalies, unsolved disappearances, secret societies, and frontier science—separating
               documented history from unsupported myth.
@@ -147,43 +147,40 @@ export function HomePage() {
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <Link
                 to="/explore"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#D4A853] px-6 py-3 text-sm font-semibold text-[#080B12] transition-colors hover:bg-[#e3ba68]"
+                className="inline-flex items-center gap-2 rounded-md bg-[#C9A66B] px-6 py-3 text-sm font-semibold text-[#040508] transition-all duration-300 hover:bg-[#DFBE7D]"
               >
                 Enter Case Index ({mysteries.length})
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
                 to="/investigation-room"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-[#0F1420]/90 px-5 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:border-[#D4A853]/60 hover:bg-[#141B2B]"
+                className="inline-flex items-center gap-2 rounded-md border border-white/10 bg-[#0A0B10]/90 px-5 py-3 text-sm font-medium text-[#ECEEF2] backdrop-blur-sm transition-all duration-300 hover:border-[#C9A66B]/50 hover:bg-[#11131B]"
               >
-                <FolderKanban className="h-4 w-4 text-[#D4A853]" aria-hidden="true" />
+                <FolderKanban className="h-4 w-4 text-[#C9A66B]" aria-hidden="true" />
                 Investigation Room
               </Link>
               <Link
                 to="/map"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-[#0F1420]/90 px-5 py-3 text-sm font-semibold text-[#CBD5E1] backdrop-blur-sm transition-colors hover:border-[#6C9EFF]/60 hover:text-white"
+                className="inline-flex items-center gap-2 rounded-md border border-white/10 bg-[#0A0B10]/90 px-5 py-3 text-sm font-medium text-[#8E96A8] backdrop-blur-sm transition-all duration-300 hover:border-[#7B93B8]/50 hover:text-[#ECEEF2]"
               >
-                <Globe2 className="h-4 w-4 text-[#6C9EFF]" aria-hidden="true" />
+                <Globe2 className="h-4 w-4 text-[#7B93B8]" aria-hidden="true" />
                 Global Map
               </Link>
             </div>
           </motion.div>
 
           {/* LIVE ARCHIVE TELEMETRY / STATS BAR */}
-          <div className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="mt-14 grid grid-cols-2 gap-0 divide-x divide-y divide-white/[0.06] border border-white/[0.06] bg-[#0A0B10]/65 backdrop-blur-sm sm:grid-cols-4 sm:divide-y-0">
             {stats.map((item) => (
-              <div
-                key={item.code}
-                className="rounded-lg border border-white/10 bg-[#0F1420]/85 px-4 py-3.5 backdrop-blur-sm"
-              >
-                <div className="font-mono-archive flex items-center justify-between text-[10px] tracking-widest text-[#68748F]">
+              <div key={item.code} className="px-5 py-4">
+                <div className="font-mono-archive flex items-center justify-between text-[10px] tracking-[0.18em] text-[#586070]">
                   <span>{item.code}</span>
-                  <Database className="h-3 w-3 text-[#D4A853]/70" aria-hidden="true" />
+                  <Database className="h-3 w-3 text-[#C9A66B]/60" aria-hidden="true" />
                 </div>
-                <div className="mt-1.5 font-mono-archive text-2xl font-bold text-white sm:text-3xl">
+                <div className="mt-1.5 font-mono-archive text-2xl font-semibold text-[#ECEEF2] sm:text-3xl">
                   {item.value}
                 </div>
-                <div className="mt-0.5 text-xs text-[#9AA5BE]">{item.label}</div>
+                <div className="mt-0.5 text-xs text-[#8E96A8]">{item.label}</div>
               </div>
             ))}
           </div>
